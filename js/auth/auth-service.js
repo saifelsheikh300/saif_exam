@@ -60,6 +60,8 @@ export async function signUpWithEmail(email, password, fullName) {
     password,
     options: {
       data: { full_name: fullName?.trim() || 'طالب سيف' },
+      // After the user clicks the confirmation email, return to the app login page.
+      emailRedirectTo: new URL('login.html', window.location.href).toString(),
     },
   });
   if (error) throw new Error(normalizeError(error));
