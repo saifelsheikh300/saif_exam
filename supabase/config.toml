@@ -1,0 +1,29 @@
+project_id = "cdcuehzzxsmgjplpyaic"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+
+[auth]
+enabled = true
+enable_signup = true
+
+[storage]
+enabled = true
+file_size_limit = "25MiB"
+
+[functions.ai-generate-exam]
+verify_jwt = true
+
+[functions.ai-grade-answer]
+verify_jwt = true
+
+[functions.ai-analyze-source]
+verify_jwt = true
+
+[functions.ai-validate-question]
+verify_jwt = true
+
+[functions.provider-health-check]
+verify_jwt = true

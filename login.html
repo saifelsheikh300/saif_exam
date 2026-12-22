@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول — Saif Exam</title>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card animate-in">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="brand-mark" style="width:46px;height:46px;font-size:1.25rem">S</div>
+        <div>
+          <h1 style="font-size:1.35rem;font-weight:800">Saif Exam</h1>
+          <p class="text-xs text-secondary">منصة سيف الشخصية للتعلم والامتحانات بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+
+      <div class="tabs mb-3">
+        <button type="button" class="tab-btn active" data-auth-tab="login">تسجيل الدخول</button>
+        <button type="button" class="tab-btn" data-auth-tab="signup">إنشاء حساب</button>
+      </div>
+
+      <div id="auth-alert" style="display:none" class="alert mb-3"></div>
+
+      <form id="auth-form">
+        <div class="form-group" id="name-group" style="display:none">
+          <label class="form-label" for="auth-name">الاسم الكامل</label>
+          <input type="text" id="auth-name" class="form-control" placeholder="سيف" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="auth-email">البريد الإلكتروني</label>
+          <input type="email" id="auth-email" class="form-control" placeholder="student@example.com" required autocomplete="email" dir="ltr" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="auth-password">كلمة المرور</label>
+          <input type="password" id="auth-password" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="current-password" dir="ltr" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-full mt-2" id="auth-submit">تسجيل الدخول</button>
+      </form>
+
+      <div class="flex items-center justify-between mt-4 pt-3" style="border-top:1px solid var(--border-subtle);padding-top:0.9rem">
+        <span class="text-xs text-muted">اتصال آمن ومباشر مع Supabase Auth</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="auth-lang-btn">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { signInWithEmail, signUpWithEmail, getCurrentSession } from './js/auth/auth-service.js';
+    import { getParam } from './js/utils/dom.js';
+    import { applyDocumentDirection, applyTheme, getLang, setLang } from './js/utils/i18n.js';
+
+    applyDocumentDirection();
+    applyTheme();
+
+    const existing = await getCurrentSession();
+    if (existing?.user) window.location.replace(getParam('next') || 'dashboard.html');
+
+    let mode = 'login';
+    const alertBox = document.getElementById('auth-alert');
+    const nameGroup = document.getElementById('name-group');
+    const submitBtn = document.getElementById('auth-submit');
+
+    function showAlert(msg, type = 'error') {
+      alertBox.className = `alert alert-${type} mb-3`;
+      alertBox.textContent = msg;
+      alertBox.style.display = 'flex';
+    }
+
+    document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mode = btn.dataset.authTab;
+        document.querySelectorAll('[data-auth-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+        nameGroup.style.display = mode === 'signup' ? 'flex' : 'none';
+        submitBtn.textContent = mode === 'signup' ? 'إنشاء الحساب وتهيئة المنصة' : 'تسجيل الدخول';
+        alertBox.style.display = 'none';
+      });
+    });
+
+    document.getElementById('auth-lang-btn').addEventListener('click', () => {
+      setLang(getLang() === 'ar' ? 'en' : 'ar');
+      window.location.reload();
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertBox.style.display = 'none';
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const fullName = document.getElementById('auth-name').value.trim();
+
+      submitBtn.disabled = true;
+      const oldText = submitBtn.textContent;
+      submitBtn.innerHTML = '<span class="spinner"></span> جارٍ التنفيذ...';
+
+      try {
+        if (mode === 'signup') {
+          const data = await signUpWithEmail(email, password, fullName);
+          if (data.session) {
+            window.location.replace('dashboard.html');
+          } else {
+            showAlert('تم إنشاء الحساب! إذا كان تأكيد البريد الإلكتروني مفعلاً في مشروع Supabase، راجع بريدك ثم سجّل الدخول.', 'success');
+          }
+        } else {
+          await signInWithEmail(email, password);
+          const next = getParam('next');
+          window.location.replace(next && !next.includes('login.html') ? decodeURIComponent(next) : 'dashboard.html');
+        }
+      } catch (err) {
+        showAlert(err.message || 'تعذر إتمام العملية.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = oldText;
+      }
+    });
+  </script>
+</body>
+</html>

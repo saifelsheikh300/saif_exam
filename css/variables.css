@@ -1,0 +1,106 @@
+/* Saif Exam — Design System Variables */
+:root {
+  /* Core Palette (Deep Navy Dark Theme) */
+  --bg-primary: #080D18;
+  --bg-secondary: #0E1525;
+  --bg-tertiary: #101827;
+  --surface: #151F31;
+  --surface-elevated: #1B2740;
+  --surface-hover: #1E2C47;
+  --surface-glass: rgba(21, 31, 49, 0.72);
+  --surface-glass-strong: rgba(16, 24, 39, 0.88);
+
+  /* Brand & Accents */
+  --primary-blue: #438CE8;
+  --primary-blue-hover: #357CD6;
+  --accent-blue: #60A5FA;
+  --accent-purple: #8B5CF6;
+  --accent-cyan: #06B6D4;
+  --gradient-brand: linear-gradient(135deg, #438CE8 0%, #8B5CF6 100%);
+  --gradient-glow: radial-gradient(circle at 20% 0%, rgba(67, 140, 232, 0.14), transparent 55%),
+                   radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.10), transparent 45%);
+
+  /* Semantic Status Colors */
+  --success: #22C55E;
+  --success-soft: rgba(34, 197, 94, 0.14);
+  --warning: #F59E0B;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --error: #EF4444;
+  --error-soft: rgba(239, 68, 68, 0.14);
+  --info: #38BDF8;
+  --info-soft: rgba(56, 189, 248, 0.14);
+  --purple-soft: rgba(139, 92, 246, 0.15);
+
+  /* Typography Colors */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-inverse: #080D18;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(148, 163, 184, 0.10);
+  --border-default: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --border-accent: rgba(67, 140, 232, 0.45);
+
+  /* Fonts */
+  --font-sans: 'IBM Plex Sans Arabic', 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-en: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout Dimensions */
+  --sidebar-width: 268px;
+  --sidebar-collapsed: 78px;
+  --topbar-height: 68px;
+  --content-max: 1440px;
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.45);
+  --shadow-glow-blue: 0 0 24px rgba(67, 140, 232, 0.24);
+  --shadow-glow-purple: 0 0 24px rgba(139, 92, 246, 0.22);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms var(--ease);
+  --t-base: 240ms var(--ease);
+  --t-slow: 380ms var(--ease);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-sidebar: 40;
+  --z-topbar: 30;
+  --z-dropdown: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+}
+
+/* Optional Light Theme Support */
+[data-theme="light"] {
+  --bg-primary: #F1F5F9;
+  --bg-secondary: #E2E8F0;
+  --bg-tertiary: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-elevated: #F8FAFC;
+  --surface-hover: #F1F5F9;
+  --surface-glass: rgba(255, 255, 255, 0.85);
+  --surface-glass-strong: rgba(255, 255, 255, 0.94);
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.12);
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saif Exam — منصة سيف التعليمية</title>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg-primary)">
+  <div style="text-align:center;color:var(--text-secondary)">
+    <div class="spinner" style="width:28px;height:28px;margin:0 auto 1rem;color:var(--accent-blue)"></div>
+    <p>جارٍ التحقق من الجلسة وتحويلك...</p>
+  </div>
+  <script type="module">
+    import { getCurrentSession } from './js/auth/auth-service.js';
+    try {
+      const session = await getCurrentSession();
+      window.location.replace(session?.user ? 'dashboard.html' : 'login.html');
+    } catch {
+      window.location.replace('login.html');
+    }
+  </script>
+</body>
+</html>
