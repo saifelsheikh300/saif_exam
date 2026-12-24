@@ -1,67 +1,149 @@
-/* Saif Exam — Motion & Subtle Animations */
+/* ==========================================================================
+   Motion. Calm and short. Every animation is turned off under
+   prefers-reduced-motion at the bottom of this file.
+   ========================================================================== */
+
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 @keyframes fadeSlideDown {
   from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.97) translateY(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes toastIn {
-  from { opacity: 0; transform: translateX(16px); }
-  to { opacity: 1; transform: translateX(0); }
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes growX {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 85, 196, 0.28); }
+  50%      { box-shadow: 0 0 0 6px rgba(74, 85, 196, 0); }
 }
 
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
+  0%   { background-position: 200% 0; }
   100% { background-position: -200% 0; }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.7; }
-  50% { opacity: 1; }
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
-.animate-in {
-  animation: fadeInUp 340ms var(--ease) both;
+@keyframes pop {
+  0%   { transform: scale(0.94); }
+  60%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
 }
 
-.stagger-1 { animation-delay: 40ms; }
-.stagger-2 { animation-delay: 80ms; }
-.stagger-3 { animation-delay: 120ms; }
-.stagger-4 { animation-delay: 160ms; }
+/* Entrance: page content rises in, children stagger */
+.page-content > * {
+  animation: fadeInUp var(--t-slow) var(--ease) both;
+}
+.page-content > *:nth-child(2) { animation-delay: 40ms; }
+.page-content > *:nth-child(3) { animation-delay: 80ms; }
+.page-content > *:nth-child(4) { animation-delay: 120ms; }
+.page-content > *:nth-child(n+5) { animation-delay: 160ms; }
 
+.animate-in { animation: fadeInUp var(--t-slow) var(--ease) both; }
+.stagger-1 { animation-delay: 60ms; }
+.stagger-2 { animation-delay: 120ms; }
+.stagger-3 { animation-delay: 180ms; }
+.stagger-4 { animation-delay: 240ms; }
+
+/* Theme switch: colours ease when the user changes mode */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color var(--t-base) var(--ease-soft),
+              border-color var(--t-base) var(--ease-soft),
+              color var(--t-base) var(--ease-soft),
+              fill var(--t-base) var(--ease-soft),
+              stroke var(--t-base) var(--ease-soft) !important;
+}
+
+/* Spinner */
 .spinner {
+  display: inline-block;
   width: 18px;
   height: 18px;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  border-top-color: currentColor;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
   border-radius: 50%;
-  animation: spin 650ms linear infinite;
-  display: inline-block;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
 }
 
+/* Skeleton loading */
 .skeleton {
-  background: linear-gradient(90deg, rgba(148, 163, 184, 0.08) 25%, rgba(148, 163, 184, 0.16) 50%, rgba(148, 163, 184, 0.08) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
-  border-radius: var(--radius-xs);
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-hover) 37%, var(--surface-2) 63%);
+  background-size: 400% 100%;
+  border-radius: var(--radius-sm);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+.skeleton-line { height: 12px; margin-bottom: var(--space-2); }
+.skeleton-card {
+  height: 150px;
+  border-radius: var(--radius-lg);
 }
 
-.skeleton-line { height: 14px; margin-bottom: 0.6rem; }
-.skeleton-card { height: 112px; border-radius: var(--radius-md); }
+/* Progress bar grows from the start edge */
+.progress-bar {
+  transform-origin: inline-start;
+  animation: growX var(--t-slow) var(--ease) both;
+}
+
+/* Live status dot gently pulses while saving */
+.status-dot.warning { animation: pulseSoft 1.6s ease-in-out infinite; }
+
+/* Selected answer pops a little */
+.option-item.selected { animation: pop var(--t-base) var(--ease) both; }
+
+/* Feedback reveal */
+.review-question-card { animation: fadeInUp var(--t-base) var(--ease) both; }
+
+/* Hover lift and press feedback for interactive surfaces */
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover,
+  .kpi-card:hover { transform: translateY(-2px); }
+}
+
+.card-interactive:active,
+.quick-action-btn:active,
+.btn:active { transform: translateY(1px) scale(0.99); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
+  .card-interactive:hover,
+  .kpi-card:hover,
+  .card-interactive:active,
+  .quick-action-btn:active,
+  .btn:active { transform: none !important; }
+  .skeleton { animation: none !important; }
+  .spinner { animation: none !important; border-top-color: var(--primary); }
 }

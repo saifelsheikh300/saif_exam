@@ -6,6 +6,7 @@ import { t, getLang, setLang, applyDocumentDirection, applyTheme } from '../util
 import { formatDate } from '../utils/format.js';
 import { requireAuth, getUserProfile, signOut } from '../auth/auth-service.js';
 import { getSupabase } from '../api/supabase-client.js';
+import { themeToggleHtml, bindThemeToggles } from './theme-toggle.js';
 
 const SVG = {
   dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
@@ -134,6 +135,7 @@ export async function mountShell({ activePage, pageTitle, breadcrumbs = [] }) {
               <input type="search" id="global-search-input" placeholder="${escapeHtml(t('searchPlaceholder'))}" autocomplete="off" />
               <div class="search-results-dropdown" id="global-search-results"></div>
             </div>
+            ${themeToggleHtml()}
             <button type="button" class="btn btn-secondary btn-sm" id="btn-lang-toggle">${escapeHtml(t('langSwitch'))}</button>
             <div class="dropdown-anchor">
               <button type="button" class="icon-btn" id="btn-notifications" aria-label="notifications">
@@ -156,6 +158,7 @@ export async function mountShell({ activePage, pageTitle, breadcrumbs = [] }) {
   `;
 
   // Event bindings
+  bindThemeToggles();
   const sidebar = document.getElementById('app-sidebar');
   const backdrop = document.getElementById('sidebar-backdrop');
 

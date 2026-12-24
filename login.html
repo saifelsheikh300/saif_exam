@@ -4,28 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تسجيل الدخول — Saif Exam</title>
+  <script>(function(){try{var p=localStorage.getItem('saif_exam_theme_pref');var d=p==='dark'||(p!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
   <link rel="stylesheet" href="css/reset.css" />
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/typography.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/examination.css" />
   <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
   <div class="auth-page">
     <div class="auth-card animate-in">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="brand-mark" style="width:46px;height:46px;font-size:1.25rem">S</div>
-        <div>
-          <h1 style="font-size:1.35rem;font-weight:800">Saif Exam</h1>
-          <p class="text-xs text-secondary">منصة سيف الشخصية للتعلم والامتحانات بالذكاء الاصطناعي</p>
+      <div class="auth-card-head">
+        <div class="auth-brand">
+          <div class="brand-mark">S</div>
+          <h1 class="auth-title">Saif Exam</h1>
         </div>
+        <div id="auth-theme-slot"></div>
       </div>
+      <p class="text-sm text-secondary mb-4">منصة سيف الشخصية للتعلم والامتحانات بالذكاء الاصطناعي</p>
 
-      <div class="tabs mb-3">
-        <button type="button" class="tab-btn active" data-auth-tab="login">تسجيل الدخول</button>
-        <button type="button" class="tab-btn" data-auth-tab="signup">إنشاء حساب</button>
+      <div class="tabs auth-tabs mb-3" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-auth-tab="login">تسجيل الدخول</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-auth-tab="signup">إنشاء حساب</button>
       </div>
 
       <div id="auth-alert" style="display:none" class="alert mb-3"></div>
@@ -46,7 +50,7 @@
         <button type="submit" class="btn btn-primary btn-lg w-full mt-2" id="auth-submit">تسجيل الدخول</button>
       </form>
 
-      <div class="flex items-center justify-between mt-4 pt-3" style="border-top:1px solid var(--border-subtle);padding-top:0.9rem">
+      <div class="auth-footer">
         <span class="text-xs text-muted">اتصال آمن ومباشر مع Supabase Auth</span>
         <button type="button" class="btn btn-ghost btn-sm" id="auth-lang-btn">EN</button>
       </div>
@@ -57,9 +61,12 @@
     import { signInWithEmail, signUpWithEmail, getCurrentSession } from './js/auth/auth-service.js';
     import { getParam } from './js/utils/dom.js';
     import { applyDocumentDirection, applyTheme, getLang, setLang } from './js/utils/i18n.js';
+    import { themeToggleHtml, bindThemeToggles } from './js/components/theme-toggle.js';
 
     applyDocumentDirection();
     applyTheme();
+    document.getElementById('auth-theme-slot').innerHTML = themeToggleHtml();
+    bindThemeToggles();
 
     const existing = await getCurrentSession();
     if (existing?.user) window.location.replace(getParam('next') || 'dashboard.html');
@@ -78,7 +85,10 @@
     document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         mode = btn.dataset.authTab;
-        document.querySelectorAll('[data-auth-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-auth-tab]').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
         nameGroup.style.display = mode === 'signup' ? 'flex' : 'none';
         submitBtn.textContent = mode === 'signup' ? 'إنشاء الحساب وتهيئة المنصة' : 'تسجيل الدخول';
         alertBox.style.display = 'none';

@@ -13,6 +13,7 @@ import { renderMathIn } from '../components/math-render.js';
 import { escapeHtml, getParam, debounce } from '../utils/dom.js';
 import { applyDocumentDirection, applyTheme } from '../utils/i18n.js';
 import { formatTimer, QUESTION_TYPE_LABELS } from '../utils/format.js';
+import { themeToggleHtml, bindThemeToggles } from '../components/theme-toggle.js';
 
 applyDocumentDirection();
 applyTheme();
@@ -107,6 +108,7 @@ function renderShell() {
         </div>
       </div>
       <div class="flex items-center gap-3">
+        ${themeToggleHtml()}
         <span class="save-indicator" id="save-state"><span class="status-dot success"></span> محفوظ</span>
         <div class="exam-timer" id="exam-timer">--:--</div>
         <button class="btn btn-primary btn-sm" id="btn-submit-exam">تسليم الامتحان</button>
@@ -131,6 +133,7 @@ function renderShell() {
   `;
 
   document.getElementById('btn-submit-exam').onclick = () => handleSubmit(false);
+  bindThemeToggles(root);
 }
 
 function isAnswered(qId) {

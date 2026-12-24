@@ -93,7 +93,40 @@ export function t(key) {
   return DICT[lang]?.[key] || DICT.ar[key] || key;
 }
 
-export function applyTheme(theme = localStorage.getItem('saif_exam_theme') || 'dark') {
-  document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
-  localStorage.setItem('saif_exam_theme', theme === 'light' ? 'light' : 'dark');
+const THEME_KEY = 'saif_exam_theme_pref';
+const DARK_QUERY = '(prefers-color-scheme: dark)';
+
+/* Returns 'light', 'dark' or 'system' (no explicit choice yet). */
+export function getThemePref() {
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    return v === 'light' || v === 'dark' ? v : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+/* The mode actually shown: an explicit choice wins, otherwise the system setting. */
+export function resolveTheme(pref = getThemePref()) {
+  if (pref === 'light' || pref === 'dark') return pref;
+  return window.matchMedia && window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
+}
+
+/*
+ * applyTheme()            -> show the resolved theme, store nothing.
+ * applyTheme('dark')      -> store an explicit choice and show it.
+ * applyTheme('system')    -> clear the explicit choice and follow the system.
+ */
+export function applyTheme(theme) {
+  if (theme === 'light' || theme === 'dark' || theme === 'system') {
+    try {
+      if (theme === 'system') localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      /* storage blocked: the theme still applies for this page */
+    }
+  }
+  const resolved = resolveTheme();
+  document.documentElement.setAttribute('data-theme', resolved);
+  return resolved;
 }
