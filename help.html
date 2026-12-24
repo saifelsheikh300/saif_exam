@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشرح وربط الذكاء الاصطناعي — Saif Exam</title>
+<link rel="stylesheet" href="css/reset.css"><link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/typography.css"><link rel="stylesheet" href="css/components.css">
+<style>main{max-width:760px;margin:auto;padding:1.5rem;line-height:1.9}section{margin-block:1.5rem}ul,ol{padding-inline-start:1.4rem;list-style:revert}code,output{direction:ltr;display:block;word-break:break-all;user-select:all}</style>
+</head>
+<body><main>
+<a href="dashboard.html">← لوحة التحكم</a>
+<h1>دليل Saif Exam</h1>
+<section><h2>ابدأ من هنا</h2><ol>
+<li>من «المواد» ضيف الفصول والوحدات.</li>
+<li>من «المحاضرات» ضيف المحاضرة، وعلّم على الشرح والواجب لما تخلصهم.</li>
+<li>من «المكتبة» ارفع المصدر أو الصق النص، وراجعه واعتمده.</li>
+<li>من «مصنع الامتحانات» اعمل امتحان أو استورده، وانشره وحلّه.</li>
+<li>راجع غلطاتك من «بنك الأخطاء» و«مركز المراجعة».</li></ol></section>
+<section><h2>باقي الصفحات</h2><ul>
+<li><b>لوحة التحكم:</b> ملخص يومك وتقدمك.</li>
+<li><b>الجدول:</b> مهام يومية وأسبوعية وشهرية، جديد ومتراكم.</li>
+<li><b>بنك الأسئلة:</b> كل الأسئلة مع البحث والفلترة.</li>
+<li><b>التحليلات:</b> مستواك في كل مادة ونقط ضعفك.</li>
+<li><b>استوديو الأوامر:</b> قوالب البرومبت بإصداراتها.</li>
+<li><b>مركز الذكاء الاصطناعي:</b> مزودين الـ API. المفاتيح تتحط في Supabase Secrets بس.</li>
+<li><b>الإعدادات:</b> اللغة والمظهر وشروط جاهزية المحاضرة.</li></ul></section>
+<section><h2>ربط أداة ذكاء اصطناعي (MCP)</h2>
+<p>الأداة هتقدر تقرأ موادك ومحاضراتك وغلطاتك، وتضيف محاضرة، وتعمل امتحان كمسودة.</p>
+<button class="btn btn-primary" id="make">اعمل رابط جديد (يلغي القديم)</button>
+<button class="btn btn-ghost" id="revoke">الغي الربط</button>
+<output id="out"></output>
+<p><b>الرابط ده زي كلمة السر، ماتبعتوش لحد.</b> بيظهر مرة واحدة.</p>
+<ul>
+<li><b>Claude:</b> من Settings ثم Connectors ثم Add custom connector، والصق الرابط.</li>
+<li><b>Cursor أو أي أداة بتدعم MCP:</b> ضيف الرابط كـ HTTP server.</li></ul></section>
+<section><h2>NotebookLM (اسمه دلوقتي Gemini Notebook)</h2>
+<p>جوجل عندها MCP رسمي تجريبي لحسابات Google الشخصية. بيعمل دفاتر ويضيف مصادر، ومحتاج مشروع Google Cloud وتوكن OAuth. <a href="https://developers.google.com/notebook/docs/mcp" rel="noopener" target="_blank">خطوات الإعداد</a></p>
+<p>لو الأداة واصلة بالاتنين، قولها: «هات نص المحاضرة من Saif Exam وضيفه كمصدر في دفتر». من غير إعداد: استخدم تصدير NotebookLM اللي في المنصة وارفع الملف بإيدك.</p></section>
+</main>
+<script type="module">
+import { requireAuth } from './js/auth/auth-service.js';
+import { getSupabase } from './js/api/supabase-client.js';
+import { APP_CONFIG } from './js/config.js';
+import { applyDocumentDirection, applyTheme } from './js/utils/i18n.js';
+applyDocumentDirection(); applyTheme();
+const user = await requireAuth();
+const out = document.getElementById('out');
+const table = () => getSupabase().from('mcp_tokens');
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+document.getElementById('make').onclick = async () => {
+  const token = hex(crypto.getRandomValues(new Uint8Array(32)));
+  const token_hash = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)));
+  const { error } = await table().upsert({ owner_id: user.id, token_hash });
+  out.textContent = error ? error.message : `${APP_CONFIG.supabaseUrl}/functions/v1/mcp?key=${token}`;
+};
+document.getElementById('revoke').onclick = async () => {
+  const { error } = await table().delete().eq('owner_id', user.id);
+  out.textContent = error ? error.message : 'تم إلغاء الربط.';
+};
+</script>
+</body></html>
