@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saif Exam — منصة سيف التعليمية</title>
+  <script>(function(){try{var p=localStorage.getItem('saif_exam_theme_pref');var d=p==='dark'||(p!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/examination.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="splash-body">
+  <div class="splash-box" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>جارٍ التحقق من الجلسة وتحويلك...</p>
+  </div>
+  <script type="module">
+    import { getCurrentSession } from './js/auth/auth-service.js';
+    try {
+      const session = await getCurrentSession();
+      window.location.replace(session?.user ? 'dashboard.html' : 'login.html');
+    } catch {
+      window.location.replace('login.html');
+    }
+  </script>
+</body>
+</html>

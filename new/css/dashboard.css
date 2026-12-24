@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Dashboard, analytics and list-page specifics.
+   Most dashboard parts use the shared KPI, quick-action and list styles
+   in components.css.
+   ========================================================================== */
+
+.dashboard-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+  background: var(--surface);
+  background-image: var(--gradient-glow);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-hero .page-title { font-size: clamp(1.35rem, 1rem + 1vw, 1.7rem); }
+
+.subject-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.subject-card .subject-dot { margin-inline-end: 2px; }
+
+.section-block { margin-bottom: var(--space-6); }
+.section-block > .section-title { margin-bottom: var(--space-3); }
+
+.chart-box svg { max-width: 100%; height: auto; }
+.chart-box svg text { fill: var(--text-secondary); }
+
+/* Auth-page specifics that are not in layout.css */
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  text-align: center;
+}
+.auth-brand .brand-mark { width: 52px; height: 52px; flex-basis: 52px; font-size: 1.35rem; }
+
+.auth-tabs { width: 100%; margin-bottom: var(--space-5); }
+.auth-tabs .tab-btn { flex: 1; }
+
+.auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.floating-help {
+  position: fixed;
+  inset-block-end: var(--space-5);
+  inset-inline-end: var(--space-5);
+  z-index: var(--z-topbar);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---- Splash (index.html while the session is checked) ---- */
+.splash-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg-primary);
+  background-image: var(--gradient-glow);
+  padding: var(--space-5);
+}
+.splash-box {
+  text-align: center;
+  color: var(--text-secondary);
+  animation: fadeInUp 0.5s var(--ease) both;
+}
+.splash-box .spinner {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto var(--space-4);
+  display: block;
+  color: var(--primary);
+}
+.splash-box p { margin: 0; font-size: 0.98rem; }

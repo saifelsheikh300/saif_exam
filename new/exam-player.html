@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حل الامتحان — Saif Exam</title>
+  <script>(function(){try{var p=localStorage.getItem('saif_exam_theme_pref');var d=p==='dark'||(p!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/examination.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="exam-body">
+  <div id="player-root" style="padding:2rem;text-align:center;color:var(--text-secondary)">
+    <div class="spinner" style="width:28px;height:28px;margin:0 auto 1rem;color:var(--accent-blue)"></div>
+    <p>جارٍ تحميل الامتحان بشكل آمن والتحقق من المؤقت...</p>
+  </div>
+  <script type="module" src="js/modules/exam-player.js"></script>
+</body>
+</html>
