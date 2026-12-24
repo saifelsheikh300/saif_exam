@@ -20,7 +20,19 @@ export function qsa(selector, root = document) {
 }
 
 export function getParam(name) {
-  return new URLSearchParams(window.location.search).get(name);
+  const value = new URLSearchParams(window.location.search).get(name);
+  return name === 'next' ? sameOriginUrl(value) : value;
+}
+
+// Redirect targets must stay on this site (blocks javascript: and external URLs).
+function sameOriginUrl(value) {
+  if (!value) return null;
+  try {
+    const url = new URL(value, window.location.origin);
+    return url.origin === window.location.origin ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
 export function debounce(fn, delay = 280) {

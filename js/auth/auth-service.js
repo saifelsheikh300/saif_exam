@@ -4,7 +4,6 @@
 import { getSupabase, normalizeError } from '../api/supabase-client.js';
 
 let _cachedUser = null;
-let _workspaceReady = false;
 
 export async function getCurrentSession() {
   const sb = getSupabase();
@@ -28,20 +27,7 @@ export async function requireAuth() {
     return null;
   }
   _cachedUser = session.user;
-
-  if (!_workspaceReady) {
-    _workspaceReady = true;
-    // Idempotent initialization guard in case user was created before trigger
-    try {
-      await getSupabase().rpc('initialize_user_workspace', {
-        p_user_id: session.user.id,
-        p_email: session.user.email || null,
-        p_name: session.user.user_metadata?.full_name || null,
-      });
-    } catch {
-      // Non-fatal if already initialized
-    }
-  }
+  // The workspace is created by the signup trigger in the database.
   return session.user;
 }
 
@@ -73,7 +59,6 @@ export async function signOut() {
   const sb = getSupabase();
   await sb.auth.signOut();
   _cachedUser = null;
-  _workspaceReady = false;
   window.location.replace('login.html');
 }
 
