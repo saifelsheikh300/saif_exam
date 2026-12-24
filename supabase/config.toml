@@ -27,3 +27,8 @@ verify_jwt = true
 
 [functions.provider-health-check]
 verify_jwt = true
+
+# The MCP endpoint authenticates with a personal token (SHA-256 hash in mcp_tokens),
+# not a Supabase JWT, so the gateway must not require one. The function checks the token itself.
+[functions.mcp]
+verify_jwt = false
