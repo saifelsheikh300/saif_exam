@@ -176,7 +176,8 @@ body.app-body { background: var(--bg-primary); }
   color: #FFFFFF;
   display: grid;
   place-items: center;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 1.1rem;
   box-shadow: var(--shadow-sm);
 }
@@ -184,7 +185,7 @@ html[data-theme="dark"] .brand-mark,
 html:not([data-theme]) .brand-mark { color: #0E1220; }
 
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
-.brand-name { font-weight: 800; font-size: 1.05rem; color: var(--text-primary); line-height: 1.2; }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--text-primary); line-height: 1.2; }
 .brand-tag { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.3; }
 
 /* ---------- Main column and topbar ---------- */
@@ -572,4 +573,4 @@ html:not([data-theme]) .dot-badge { color: #0E1220; }
 html[data-theme="dark"] .theme-toggle-sun { display: inline-grid; }
 html[data-theme="dark"] .theme-toggle-moon { display: none; }
 
-.auth-title { margin: var(--space-3) 0 0; font-size: 1.35rem; line-height: 1.3; color: var(--text-primary); }
+.auth-title { margin: var(--space-3) 0 0; font-family: var(--font-display); font-size: 1.35rem; line-height: 1.4; color: var(--text-primary); }

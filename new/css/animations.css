@@ -147,3 +147,40 @@ html.theme-switching *::after {
   .skeleton { animation: none !important; }
   .spinner { animation: none !important; border-top-color: var(--primary); }
 }
+
+/* ==========================================================================
+   Page-to-page motion (multi-page site).
+   Browsers with cross-document View Transitions fade between pages natively.
+   Other browsers get the fallback below: js/utils/page-motion.js sets
+   pg-fallback on load (fade-in) and pg-leaving on an internal link click
+   (fade-out, about 160 ms). Under prefers-reduced-motion the fade is
+   effectively instant and the fallback is never switched on.
+   ========================================================================== */
+
+@view-transition { navigation: auto; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-soft);
+}
+
+@keyframes pgIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pgOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+html.pg-fallback body { animation: pgIn 260ms var(--ease-soft) both; }
+html.pg-leaving body  { animation: pgOut 160ms var(--ease-soft) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.001ms; }
+  html.pg-fallback body,
+  html.pg-leaving body { animation: none; }
+}

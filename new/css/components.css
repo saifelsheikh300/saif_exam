@@ -295,7 +295,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
 }
 .kpi-icon svg { width: 20px; height: 20px; }
 .kpi-label { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); }
-.kpi-value { font-size: 1.85rem; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.kpi-value { font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; line-height: 1.2; }
 .kpi-foot { font-size: 0.85rem; color: var(--text-muted); }
 
 .quick-actions {

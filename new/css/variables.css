@@ -80,8 +80,9 @@
   --radius-pill: 999px;
 
   /* Type */
-  --font-sans: 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
-  --font-en: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Alexandria', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+  --font-display: 'El Messiri', 'Alexandria', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-en: 'Alexandria', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* Spacing scale */
