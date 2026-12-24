@@ -26,8 +26,25 @@ export interface AiCallResult {
   latencyMs: number;
 }
 
+// Only these platform secrets may be referenced by a provider row. The row is
+// writable by its owner, so any other name (for example SUPABASE_SERVICE_ROLE_KEY)
+// must never be read or sent to a remote host.
+const ALLOWED_SECRET_NAMES = new Set([
+  'OPENAI_API_KEY',
+  'ANTHROPIC_API_KEY',
+  'GEMINI_API_KEY',
+  'AI_GATEWAY_API_KEY',
+  'MCP_SERVER_TOKEN',
+  'CUSTOM_AI_API_KEY',
+]);
+
+export function isAllowedSecretName(name: string): boolean {
+  return ALLOWED_SECRET_NAMES.has(name) || /^CUSTOM_AI_[A-Z0-9_]{1,40}_KEY$/.test(name);
+}
+
 export function resolveSecret(provider: ProviderRecord): string | null {
   const envName = provider.secret_env_name?.trim();
+  if (envName && !isAllowedSecretName(envName)) return null;
   if (!envName) {
     const defaults: Record<string, string> = {
       openai: 'OPENAI_API_KEY',
