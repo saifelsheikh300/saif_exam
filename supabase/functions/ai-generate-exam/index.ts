@@ -96,7 +96,8 @@ Deno.serve(async (req: Request) => {
     }
     if (!chosenModel) return errorResponse('MODEL_REQUIRED', 'يرجى تحديد معرّف موديل حقيقي مدعوم (أضفه عبر فحص الاتصال أو يدوياً في مركز الذكاء الاصطناعي).', 400, requestId);
 
-    const { data: subject } = await adminClient.from('subjects').select('name_ar,name_en').eq('id', subject_id).single();
+    const { data: subject } = await adminClient.from('subjects').select('name_ar,name_en').eq('id', subject_id).eq('owner_id', userId).maybeSingle();
+    if (!subject) return errorResponse('NOT_FOUND', 'المادة المحددة غير موجودة.', 404, requestId);
 
     // Load active prompt template for exam generation
     const { data: tpl } = await adminClient
@@ -174,7 +175,7 @@ ${sourceContent}
       return errorResponse('INVALID_AI_RESPONSE', 'لم يرجع المزود أي أسئلة صالحة.', 502, requestId);
     }
 
-    const { data: exam } = await adminClient.from('exams').insert({
+    const { data: exam, error: examInsertError } = await adminClient.from('exams').insert({
       owner_id: userId,
       title: title?.trim() || `امتحان ${subject?.name_ar || ''} - ${new Date().toLocaleDateString('ar-EG')}`,
       subject_id,
@@ -192,6 +193,9 @@ ${sourceContent}
       published_at: auto_publish ? new Date().toISOString() : null,
       generation_params: { question_count, difficulty, question_types },
     }).select().single();
+    if (examInsertError || !exam) {
+      return errorResponse('SAVE_FAILED', 'تعذر حفظ الامتحان. حاول مرة أخرى.', 500, requestId);
+    }
 
     const ALLOWED_TYPES = new Set([
       'mcq', 'true_false', 'fill_blank', 'short_answer', 'long_answer',
