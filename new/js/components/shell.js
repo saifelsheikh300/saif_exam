@@ -7,6 +7,7 @@ import { formatDate } from '../utils/format.js';
 import { requireAuth, getUserProfile, signOut } from '../auth/auth-service.js';
 import { getSupabase } from '../api/supabase-client.js';
 import { themeToggleHtml, bindThemeToggles } from './theme-toggle.js';
+import { installSoftNav } from './soft-nav.js';
 
 const SVG = {
   dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
@@ -64,6 +65,31 @@ const NAV_GROUPS = [
   },
 ];
 
+const ITEMS = NAV_GROUPS.flatMap((g) => g.items);
+
+// Set once the shell is on screen. Later pages (soft navigation) reuse it.
+let mounted = null;
+
+function crumbsHtml(breadcrumbs, pageTitle) {
+  return [
+    `<a href="dashboard.html">Saif Exam</a>`,
+    ...breadcrumbs.map((b) => `<span>/</span>${b.href ? `<a href="${b.href}">${escapeHtml(b.label)}</a>` : `<span class="crumb-current">${escapeHtml(b.label)}</span>`}`),
+    ...(!breadcrumbs.length && pageTitle ? [`<span>/</span><span class="crumb-current">${escapeHtml(pageTitle)}</span>`] : []),
+  ].join('');
+}
+
+// Soft navigation: only the active item, breadcrumbs and open panels change.
+function updateChrome(activePage, breadcrumbs, pageTitle) {
+  const activeHref = ITEMS.find((i) => i.id === activePage)?.href;
+  document.querySelectorAll('#app-sidebar a.nav-item').forEach((a) => {
+    a.classList.toggle('active', !!activeHref && a.getAttribute('href') === activeHref);
+  });
+  const crumbs = document.querySelector('.breadcrumbs');
+  if (crumbs) crumbs.innerHTML = crumbsHtml(breadcrumbs, pageTitle);
+  document.getElementById('notif-panel')?.classList.remove('open');
+  document.getElementById('global-search-results')?.classList.remove('open');
+}
+
 export async function mountShell({ activePage, pageTitle, breadcrumbs = [] }) {
   applyDocumentDirection();
   applyTheme();
@@ -71,9 +97,18 @@ export async function mountShell({ activePage, pageTitle, breadcrumbs = [] }) {
   const user = await requireAuth();
   if (!user) return null;
 
-  const profile = await getUserProfile();
-  const displayName = profile?.display_name || profile?.full_name || user.email?.split('@')[0] || 'سيف';
-  const initials = String(displayName).trim().slice(0, 2).toUpperCase();
+  if (mounted && document.querySelector('.app-shell')) {
+    updateChrome(activePage, breadcrumbs, pageTitle);
+    loadNotifications(user.id);
+    installSoftNav();
+    return { user, profile: mounted.profile, root: document.getElementById('page-root'), refreshNotifications: () => loadNotifications(user.id) };
+  }
+
+  // Draw the shell straight away from the session; the profile name fills in when it arrives.
+  const profilePromise = getUserProfile().catch(() => null);
+  const nameFromSession = user.user_metadata?.full_name || user.email?.split('@')[0] || 'سيف';
+  let displayName = nameFromSession;
+  let initials = String(displayName).trim().slice(0, 2).toUpperCase();
 
   document.body.classList.add('app-body');
   const existingContent = document.getElementById('page-root');
@@ -91,11 +126,7 @@ export async function mountShell({ activePage, pageTitle, breadcrumbs = [] }) {
     `).join('')}
   `).join('');
 
-  const crumbHtml = [
-    `<a href="dashboard.html">Saif Exam</a>`,
-    ...breadcrumbs.map((b) => `<span>/</span>${b.href ? `<a href="${b.href}">${escapeHtml(b.label)}</a>` : `<span class="crumb-current">${escapeHtml(b.label)}</span>`}`),
-    ...(!breadcrumbs.length && pageTitle ? [`<span>/</span><span class="crumb-current">${escapeHtml(pageTitle)}</span>`] : []),
-  ].join('');
+  const crumbHtml = crumbsHtml(breadcrumbs, pageTitle);
 
   document.body.innerHTML = `
     <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
@@ -240,6 +271,21 @@ export async function mountShell({ activePage, pageTitle, breadcrumbs = [] }) {
   }, 260));
 
   loadNotifications(user.id);
+
+  const profile = await profilePromise;
+  mounted = { profile };
+  if (profile) {
+    const name = profile.display_name || profile.full_name || nameFromSession;
+    if (name !== displayName) {
+      displayName = name;
+      initials = String(displayName).trim().slice(0, 2).toUpperCase();
+      const nameEl = document.querySelector('.sidebar-user-name');
+      if (nameEl) nameEl.textContent = displayName;
+      const avatarEl = document.querySelector('.sidebar-avatar');
+      if (avatarEl) avatarEl.textContent = initials;
+    }
+  }
+  installSoftNav();
 
   return {
     user,

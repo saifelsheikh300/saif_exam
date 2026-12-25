@@ -184,3 +184,18 @@ html.pg-leaving body  { animation: pgOut 160ms var(--ease-soft) both; }
   html.pg-fallback body,
   html.pg-leaving body { animation: none; }
 }
+
+/* ==========================================================================
+   Soft navigation (js/components/soft-nav.js): the sidebar and top bar stay
+   on screen; only the content area changes. Browsers without same-document
+   View Transitions fade the content area out and back in.
+   ========================================================================== */
+
+#page-root { transition: opacity 120ms var(--ease-soft); }
+#page-root.soft-out { opacity: 0; }
+#page-root.soft-in { animation: pgIn 220ms var(--ease-soft) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  #page-root { transition: none; }
+  #page-root.soft-in { animation: none; }
+}
