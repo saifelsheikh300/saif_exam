@@ -1,6 +1,11 @@
 // Page bootstrap for the design page: connects the screens to the real session and data.
 import { getSupabase, getSession, signIn, signOut, invokeFunction } from './supa.js';
 import { loadAll } from './data.js';
+import * as write from './write.js';
+
+// Real writes (write.js) and a reload of the member's rows after each write.
+window.SAIF_write = write;
+window.SAIF_loadFresh = async () => loadAll(await getSession());
 
 // Exposed to the page script (index.html). Nothing here holds a password or key.
 // Sign-in returns the signed-in member's own rows, ready for the screens.
