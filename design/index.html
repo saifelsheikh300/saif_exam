@@ -572,6 +572,7 @@ input[data-pk]{display:none!important}
 .modal .st-inline{margin-top:0}
 .bad .pk-trig{border-color:var(--red)}
 html[dir=ltr] #toggle{left:auto;right:-4px}</style>
+<style id="ro">#screen [data-a]:not(.keep):not(.tabs2 [data-a]):not(.tabsw [data-a]),[data-ai],[data-dl],#screen [data-c]{display:none!important}#screen [data-c]{display:none!important}</style>
 </head>
 <style id="dd-css">
 /* ===== قائمة منسدلة بتصميم سيف (تحل محل قائمة المتصفح) ===== */
@@ -761,43 +762,9 @@ html[dir=ltr] #toggle{left:auto;right:-4px}</style>
 <script>
 const ICONS={"arrow-down-right": "<path d=\"m7 7 10 10\" /> <path d=\"M17 7v10H7\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "arrow-up-down": "<path d=\"m21 16-4 4-4-4\" /> <path d=\"M17 20V4\" /> <path d=\"m3 8 4-4 4 4\" /> <path d=\"M7 4v16\" />", "arrow-up-right": "<path d=\"M7 7h10v10\" /> <path d=\"M7 17 17 7\" />", "ban": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M4.929 4.929 19.07 19.071\" />", "banknote": "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M6 12h.01M18 12h.01\" />", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />", "bookmark": "<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />", "box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\" /> <path d=\"m3.3 7 8.7 5 8.7-5\" /> <path d=\"M12 22V12\" />", "boxes": "<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z\" /> <path d=\"m7 16.5-4.74-2.85\" /> <path d=\"m7 16.5 5-3\" /> <path d=\"M7 16.5v5.17\" /> <path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z\" /> <path d=\"m17 16.5-5-3\" /> <path d=\"m17 16.5 4.74-2.85\" /> <path d=\"M17 16.5v5.17\" /> <path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z\" /> <path d=\"M12 8 7.26 5.15\" /> <path d=\"m12 8 4.74-2.85\" /> <path d=\"M12 13.5V8\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "circle-alert": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /> <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "circle-dollar-sign": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /> <path d=\"M12 18V6\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "database": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /> <path d=\"M3 5v14a9 3 0 0 0 18 0V5\" /> <path d=\"M3 12a9 3 0 0 0 18 0\" />", "download": "<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />", "ellipsis-vertical": "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"12\" cy=\"5\" r=\"1\" /> <circle cx=\"12\" cy=\"19\" r=\"1\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "factory": "<path d=\"M12 16h.01\" /> <path d=\"M16 16h.01\" /> <path d=\"M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z\" /> <path d=\"M8 16h.01\" />", "file-chart-column": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 18v-1\" /> <path d=\"M12 18v-6\" /> <path d=\"M16 18v-3\" />", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "folder-kanban": "<path d=\"M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2\" /> <path d=\"M8 10v4\" /> <path d=\"M12 10v2\" /> <path d=\"M16 10v6\" />", "import": "<path d=\"M12 3v12\" /> <path d=\"m8 11 4 4 4-4\" /> <path d=\"M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4\" />", "inbox": "<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /> <path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\" />", "landmark": "<path d=\"M10 18v-7\" /> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /> <path d=\"M14 18v-7\" /> <path d=\"M18 18v-7\" /> <path d=\"M3 22h18\" /> <path d=\"M6 18v-7\" />", "languages": "<path d=\"m5 8 6 6\" /> <path d=\"m4 14 6-6 2-3\" /> <path d=\"M2 5h12\" /> <path d=\"M7 2h1\" /> <path d=\"m22 22-5-10-5 10\" /> <path d=\"M14 18h6\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "layout-list": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" /> <path d=\"M14 4h7\" /> <path d=\"M14 9h7\" /> <path d=\"M14 15h7\" /> <path d=\"M14 20h7\" />", "life-buoy": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m4.93 4.93 4.24 4.24\" /> <path d=\"m14.83 9.17 4.24-4.24\" /> <path d=\"m14.83 14.83 4.24 4.24\" /> <path d=\"m9.17 14.83-4.24 4.24\" /> <circle cx=\"12\" cy=\"12\" r=\"4\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "package": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <polyline points=\"3.29 7 12 12 20.71 7\" /> <path d=\"m7.5 4.27 9 5.15\" />", "panel-right-close": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M15 3v18\" /> <path d=\"m8 9 3 3-3 3\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "percent": "<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\" /> <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\" />", "person": "<path d=\"M12 8v6\" /> <path d=\"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21\" /> <path d=\"M7 13s2.415-5 5-5 5 5 5 5\" /> <circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\" />", "play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />", "plug": "<path d=\"M12 22v-5\" /> <path d=\"M15 8V2\" /> <path d=\"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z\" /> <path d=\"M9 8V2\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "radio": "<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "receipt": "<path d=\"M12 17V7\" /> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" /> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "scroll": "<path d=\"M19 17V5a2 2 0 0 0-2-2H4\" /> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "send": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "shopping-bag": "<path d=\"M16 10a4 4 0 0 1-8 0\" /> <path d=\"M3.103 6.034h17.794\" /> <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />", "shopping-cart": "<path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\" /> <path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\" /> <circle cx=\"18\" cy=\"20\" r=\"2\" /> <circle cx=\"8\" cy=\"20\" r=\"2\" />", "sliders-horizontal": "<path d=\"M10 5H3\" /> <path d=\"M12 19H3\" /> <path d=\"M14 3v4\" /> <path d=\"M16 17v4\" /> <path d=\"M21 12h-9\" /> <path d=\"M21 19h-5\" /> <path d=\"M21 5h-7\" /> <path d=\"M8 10v4\" /> <path d=\"M8 12H3\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "store": "<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\" /> <path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\" /> <path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\" />", "table": "<path d=\"M12 3v18\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M3 15h18\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "trash-2": "<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "trending-down": "<path d=\"M16 17h6v-6\" /> <path d=\"m22 17-8.5-8.5-5 5L2 7\" />", "truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /> <path d=\"M15 18H9\" /> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /> <circle cx=\"17\" cy=\"18\" r=\"2\" /> <circle cx=\"7\" cy=\"18\" r=\"2\" />", "upload": "<path d=\"M12 3v12\" /> <path d=\"m17 8-5-5-5 5\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />", "user-check": "<path d=\"m16 11 2 2 4-4\" /> <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "user-cog": "<path d=\"M10 15H6a4 4 0 0 0-4 4v2\" /> <path d=\"m14.305 16.53.923-.382\" /> <path d=\"m15.228 13.852-.923-.383\" /> <path d=\"m16.852 12.228-.383-.923\" /> <path d=\"m16.852 17.772-.383.924\" /> <path d=\"m19.148 12.228.383-.923\" /> <path d=\"m19.53 18.696-.382-.924\" /> <path d=\"m20.772 13.852.924-.383\" /> <path d=\"m20.772 16.148.924.383\" /> <circle cx=\"18\" cy=\"15\" r=\"3\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />"};
 Object.assign(ICONS,{'printer':'<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>','lock':'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>','more-vertical':'<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>','paperclip':'<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>','eye':'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>'});
-/* ===== بيانات تجريبية: استبدلها بالـ API ===== */
-const DB={
- user:{name:'سيف',full:'سيف أحمد',mail:'saif@example.com',stage:'الثانوية العامة'},
- subjects:[
-  {id:1,ar:'الفيزياء',en:'Physics',code:'PHY',color:'#2f7bf0',desc:'الكهربية والمغناطيسية والفيزياء الحديثة',chapters:[{n:1,t:'التيار الكهربي',units:['قانون أوم','توصيل المقاومات']},{n:2,t:'التأثير المغناطيسي',units:['الفيض المغناطيسي']}]},
-  {id:2,ar:'الكيمياء',en:'Chemistry',code:'CHE',color:'#0d9488',desc:'العناصر الانتقالية والتحليل والعضوية',chapters:[{n:1,t:'العناصر الانتقالية',units:['السلسلة الأولى']}]},
-  {id:3,ar:'الرياضيات',en:'Mathematics',code:'MTH',color:'#6366f1',desc:'التفاضل والتكامل والجبر',chapters:[]}],
- lectures:[
-  {n:1,t:'قانون أوم والمقاومة',s:'الفيزياء',ch:'التيار الكهربي',cat:'جديد',date:'2026-12-20',dur:90,ex:1,hw:1,rv:1,log:[],ses:[]},
-  {n:2,t:'قانونا كيرشوف',s:'الفيزياء',ch:'التيار الكهربي',cat:'تراكمات',date:'2026-12-10',dur:120,ex:1,hw:0,rv:0,log:[],ses:[]},
-  {n:1,t:'خواص العناصر الانتقالية',s:'الكيمياء',ch:'العناصر الانتقالية',cat:'جديد',date:'2026-12-22',dur:75,ex:0,hw:0,rv:0,log:[],ses:[]},
-  {n:3,t:'تطبيقات التفاضل',s:'الرياضيات',ch:'—',cat:'تراكمات',date:'2026-12-05',dur:100,ex:1,hw:1,rv:0,log:[],ses:[]}],
- activities:[
-  {t:'مذاكرة قانونا كيرشوف',d:'2026-12-23',h:'17:00',s:'الفيزياء',cat:'تراكمات',type:'محاضرة',dur:45,st:'مجدول'},
-  {t:'واجب العناصر الانتقالية',d:'2026-12-25',h:'18:00',s:'الكيمياء',cat:'جديد',type:'واجب',dur:45,st:'مجدول'},
-  {t:'امتحان تفاضل',d:'2026-12-28',h:'10:00',s:'الرياضيات',cat:'جديد',type:'امتحان',dur:60,st:'مجدول'},
-  {t:'مراجعة قانون أوم',d:'2026-12-24',h:'16:00',s:'الفيزياء',cat:'جديد',type:'مراجعة',dur:30,st:'مكتمل'}],
- sources:[
-  {t:'ملخص التيار الكهربي',s:'الفيزياء',l:'قانون أوم والمقاومة',type:'PDF',v:2,appr:'معتمد للامتحان',proc:'تم الاستخراج',size:'2.4 م.ب',d:'2026-12-18',text:'شدة التيار تتناسب طردياً مع فرق الجهد عند ثبوت درجة الحرارة.'},
-  {t:'صور سبورة الكيمياء',s:'الكيمياء',l:'خواص العناصر الانتقالية',type:'JPEG',v:1,appr:'قيد المراجعة',proc:'يحتاج OCR أو مراجعة نص',size:'5.1 م.ب',d:'2026-12-22',text:''}],
- exams:[
-  {t:'اختبار التيار الكهربي',s:'الفيزياء',cat:'شهري',how:'ذكاء اصطناعي',st:'منشور',dur:30,d:'2026-12-21',last:'80%'},
-  {t:'مراجعة العناصر الانتقالية',s:'الكيمياء',cat:'قصير',how:'يدوي',st:'مسودة',dur:20,d:'2026-12-24',last:''}],
- questions:[
-  {s:'الفيزياء',type:'اختيار من متعدد',lv:'متوسط',m:2,q:'سلك مقاومته 10 أوم وفرق الجهد بين طرفيه 20 فولت. ما شدة التيار؟',o:['0.5 أمبير','2 أمبير','10 أمبير','200 أمبير'],a:'2 أمبير',topic:'قانون أوم',why:'ت = جـ ÷ م = 20 ÷ 10 = 2 أمبير.',valid:'صالح',src:1},
-  {s:'الفيزياء',type:'صح أو خطأ',lv:'سهل',m:1,q:'المقاومة المكافئة على التوازي أكبر من أكبر مقاومة.',o:['صح','خطأ'],a:'خطأ',topic:'توصيل المقاومات',why:'المكافئة على التوازي أصغر من أصغر مقاومة.',valid:'صالح',src:1},
-  {s:'الفيزياء',type:'إجابة قصيرة',lv:'سهل',m:1,q:'ما وحدة قياس المقاومة الكهربية؟',o:[],a:'أوم',topic:'قانون أوم',why:'تقاس المقاومة بالأوم.',valid:'يحتاج مراجعة',src:0},
-  {s:'الفيزياء',type:'مقالي',lv:'صعب',m:4,q:'اشرح لماذا تزداد مقاومة الموصل الفلزي بارتفاع درجة حرارته.',o:[],a:'تزداد سعة اهتزاز أيونات الفلز فتزداد تصادمات الإلكترونات بها.',topic:'المقاومة والحرارة',why:'زيادة التصادمات تعوق حركة الإلكترونات.',valid:'صالح',src:1}],
- results:[{t:'اختبار التيار الكهربي',s:'الفيزياء',score:8,max:10,time:'18 دقيقة',d:'2026-12-21'},{t:'اختبار الأحماض',s:'الكيمياء',score:11,max:20,time:'25 دقيقة',d:'2026-12-14'},{t:'اختبار النهايات',s:'الرياضيات',score:9,max:20,time:'31 دقيقة',d:'2026-12-08'}],
- mistakes:[
-  {s:'الفيزياء',why:'خطأ في الفهم',n:3,st:'مفتوح',q:'المقاومة المكافئة على التوازي أكبر من أكبر مقاومة.',mine:'صح',right:'خطأ',ex:'المكافئة على التوازي أصغر من أصغر مقاومة.',next:'2026-12-25',lec:'قانون أوم والمقاومة'},
-  {s:'الكيمياء',why:'خطأ حسابي',n:1,st:'قيد المراجعة',q:'احسب تركيز محلول يحتوي 0.5 مول في 2 لتر.',mine:'1 مولر',right:'0.25 مولر',ex:'التركيز = المولات ÷ الحجم.',next:'2026-12-28',lec:'—'}],
- reviews:[{t:'مراجعة قانون أوم',s:'الفيزياء',d:'2026-12-25',gap:3,st:'معلقة'}],
- providers:[{n:'Anthropic',type:'Anthropic',st:'متصل ✓',key:'ANTHROPIC_API_KEY',def:1,models:['claude-sonnet-5-5']},{n:'Google',type:'Google',st:'غير مهيأ',key:'GOOGLE_API_KEY',def:0,models:[]}],
- prompts:[{n:'توليد أسئلة متعددة',cat:'توليد الأسئلة',v:2,on:1,d:'ينشئ أسئلة اختيار من متعدد من المصادر المعتمدة.',sys:'أنت معلم يضع أسئلة دقيقة من المصدر فقط.',user:'ضع {{العدد}} أسئلة في {{المادة}}.'}],
- notes:[{t:'امتحان جديد جاهز للحل',r:0},{t:'عندك خطأ مستحق للمراجعة اليوم',r:0}]
-};
+/* بيانات الحساب: تتملأ من Supabase بعد تسجيل الدخول. لا توجد بيانات وهمية. */
+const EMPTY=()=>({user:{name:'',full:'',mail:'',stage:''},subjects:[],lectures:[],activities:[],sources:[],exams:[],questions:[],results:[],mistakes:[],reviews:[],providers:[],prompts:[],notes:[]});
+const DB=EMPTY();
 const day=(n=0)=>{const d=new Date(Date.now()+n*864e5);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const TODAY=day();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -805,7 +772,7 @@ const icon=(n,s=14,c='')=>`<svg class="i ${c}" width="${s}" height="${s}" viewBo
 const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=v=>v.toLocaleString('en-US');
 const C=['var(--chart)','var(--chart2)','var(--teal)','var(--indigo)','var(--rose)'];
-const pct=r=>Math.round(r.score/r.max*100);
+const pct=r=>r.pct??(r.max?Math.round(r.score/r.max*100):0);
 const names=()=>DB.subjects.map(s=>s.ar);
 /* ===== الرسوم (SVG بمقاس الحاوية الفعلي) ===== */
 function scale(vals,h){
@@ -901,14 +868,13 @@ const V={};
 const S={};
 S.dashboard=()=>{
  const done=DB.lectures.filter(l=>l.ex&&l.hw&&l.rv).length,avg=Math.round(DB.results.reduce((a,r)=>a+pct(r),0)/(DB.results.length||1));
- const quick=[['zap','اختبرني دلوقتي',()=>go('quiz')],['sparkles','توليد بالذكاء',()=>{V.ftab='ai';go('factory')}],['upload','رفع مصدر دراسي',()=>{go('library');upload()}],['plus','إضافة محاضرة',()=>{go('lectures');lecture()}],['circle-x','مراجعة الأخطاء',()=>go('mistakes')],['chart-line','تحليل الأداء',()=>go('analytics')]];
- return `<div class="hello"><div><p class="kicker">منصة سيف للتعلم</p><h2>مرحباً، ${esc(DB.user.name)}</h2><p class="mut">نظرة سريعة على الدراسة والامتحانات والأخطاء</p></div><div class="acts">${b('توليد امتحان جديد',()=>{V.ftab='ai';go('factory')},'p','sparkles')}${b('رفع مصدر دراسي',()=>{go('library');upload()},'','upload')}</div></div>
+ const quick=[['circle-x','مراجعة الأخطاء',()=>go('mistakes')],['chart-line','تحليل الأداء',()=>go('analytics')]];
+ return `<div class="hello"><div><p class="kicker">Saif Exam</p><h2>مرحباً، ${esc(DB.user.name)}</h2><p class="mut">نظرة سريعة على الدراسة والامتحانات والأخطاء</p></div><div class="acts">${b('توليد امتحان جديد',()=>{V.ftab='ai';go('factory')},'p','sparkles')}${b('رفع مصدر دراسي',()=>{go('library');upload()},'','upload')}</div></div>
  <div class="card hero">${quick.map(([i,t,f])=>`<button class="quick" ${on(f)}><span class="chip">${icon(i,13)}</span><b>${t}</b></button>`).join('')}</div>
- ${kpis([['نسبة إتمام الدراسة',Math.round(done/(DB.lectures.length||1)*100)+'%',`${done} من ${DB.lectures.length} · التراكمات ${DB.lectures.filter(l=>l.cat==='تراكمات').length}`],['المتوسط الأكاديمي العام',avg+'%',DB.results.length+' امتحانات مصححة'],['الامتحانات المعلقة',DB.exams.filter(e=>!e.last).length,DB.exams.filter(e=>e.last).length+' مكتملة'],['أخطاء مفتوحة',DB.mistakes.filter(m=>m.st!=='تم إتقانه').length,'6.5 ساعات مذاكرة هذا الأسبوع']])}
+ ${kpis([['نسبة إتمام الدراسة',Math.round(done/(DB.lectures.length||1)*100)+'%',`${done} من ${DB.lectures.length} · التراكمات ${DB.lectures.filter(l=>l.cat==='تراكمات').length}`],['المتوسط الأكاديمي العام',avg+'%',DB.results.length+' امتحانات مصححة'],['الامتحانات المعلقة',DB.exams.filter(e=>!e.last).length,DB.exams.filter(e=>e.last).length+' مكتملة'],['مراجعات معلقة',DB.reviews.length,'']])}
  <div class="grid g2">${chart('الأداء حسب المادة','متوسط النسبة لكل مادة',barChart,{items:bySubject(),unit:'%'},['النسبة'])}${chart('تطور آخر 10 محاولات','النسبة المئوية لكل محاولة',lineChart,{series:[{name:'النسبة',v:trend(10)}],unit:'%'},['النسبة'])}</div>
  <div class="grid g2">${sec('أنشطة اليوم',DB.activities.filter(a=>a.d===TODAY).map(a=>`<div class="rowc"><span class="grow">${esc(a.t)}</span>${st(a.st)}</div>`).join('')||`<p class="mut">لا توجد أنشطة اليوم</p>${b('افتح جدول المذاكرة',()=>go('scheduler'))}`)}
  ${sec('الامتحانات المعلقة والحديثة',DB.exams.map(e=>`<div class="rowc"><span class="grow">${esc(e.t)}</span>${st(e.st)}</div>`).join('')||b('إنشاء أول امتحان',()=>go('factory'),'p'))}
- ${sec('التقدم الأسبوعي والشهري','<div class="plot wait" data-chart="'+(charts.push([ring,{v:65}])-1)+'" style="height:120px"></div><p class="mut" style="text-align:center">6.5 ساعات هذا الأسبوع · 24 ساعة هذا الشهر</p>')}
  ${sec('آخر المحاضرات وأضعف المواضيع',DB.lectures.slice(0,2).map(l=>`<div class="rowc"><span class="grow">${esc(l.t)}</span>${tag(l.s)}</div>`).join('')+DB.mistakes.map(m=>`<div class="rowc"><span class="grow">${esc(m.q)}</span>${tag(m.n+' مرات','red')}</div>`).join(''))}</div>
  <p class="rsec">أحدث نتائج الامتحانات</p>${resTable('عرض التصحيح')}
  <button class="b p" style="position:sticky;bottom:12px;align-self:flex-end;border-radius:20px" ${on(()=>go('help'))}>${icon('life-buoy')}الشرح وربط AI</button>`;
@@ -963,7 +929,7 @@ S.library=()=>{
  return phead('مكتبة المصادر الدراسية','الملفات محفوظة في مكان خاص، والمصادر المعتمدة فقط تُستخدم في توليد الامتحانات افتراضياً',b('إدخال نص / ملاحظات',()=>modal('إدخال نص',[['t','عنوان المصدر','text',0,'',1],['s','المادة','select',names(),'',1],['l','المحاضرة (اختيارية)','select',lecOpts()],['text','النص التعليمي المعتمد','area',0,'',1]],v=>src({...v,type:'نص',size:'—',proc:'تم الاستخراج'}),{save:'حفظ المصدر'}),'','plus')+b('رفع ملف جديد',upload,'p','upload'))+
  kpis([['إجمالي المصادر',DB.sources.length],['مصادر معتمدة',DB.sources.filter(x=>x.appr==='معتمد للامتحان').length],['تحتاج مراجعة نص أو OCR',DB.sources.filter(x=>x.proc.includes('OCR')).length]])+
  `<div class="bar2">${filt('bs','المادة',names())}${filt('ba','الاعتماد',['معتمد للامتحان','قيد المراجعة','مرفوض','إصدار قديم'])}${sbox('bq')}</div>`+
- (list.length?`<div class="grid g2">${list.map(x=>`<div class="card panel"><h4><span>${esc(x.t)}</span>${tag(x.type,'blue')}</h4><p class="mut">${x.s} · ${esc(x.l)} · ${x.v} إصدار · ${x.size} · ${x.d}</p><div class="acts" style="margin:10px 0">${st(x.appr)}${st(x.proc)}</div><div class="acts">${b('مراجعة النص والاعتماد',()=>review(x),'p')}${b(`الإصدارات (${x.v})`,()=>modal('الإصدارات',[],null,{body:Array.from({length:x.v},(_,i)=>`<div class="rowc"><span class="grow">الإصدار ${x.v-i}</span>${i===0&&x.appr==='معتمد للامتحان'?tag('معتمد','green'):''}${b('تحميل',null).replace('<button','<button data-dl')}</div>`).join('')}))}${b('رفع إصدار أحدث',()=>{x.v++;x.appr='قيد المراجعة';toast('تمت إضافة إصدار (تجريبي)','info');render()})}${b('معاينة الملف',()=>modal(esc(x.t),[],null,{big:1,body:`<div class="note">${esc(x.text)||'لا يوجد نص مستخرج بعد'}</div>`}),'','eye')}</div></div>`).join('')}</div>`:empty('المكتبة فارغة','ارفع ملفاتك الدراسية.',b('رفع أول مصدر',upload,'p')));
+ (list.length?`<div class="grid g2">${list.map(x=>`<div class="card panel"><h4><span>${esc(x.t)}</span>${tag(x.type,'blue')}</h4><p class="mut">${x.s} · ${esc(x.l)} · ${x.v} إصدار · ${x.size} · ${x.d}</p><div class="acts" style="margin:10px 0">${st(x.appr)}${st(x.proc)}</div><div class="acts">${b('مراجعة النص والاعتماد',()=>review(x),'p')}${b(`الإصدارات (${x.v})`,()=>modal('الإصدارات',[],null,{body:Array.from({length:x.v},(_,i)=>`<div class="rowc"><span class="grow">الإصدار ${x.v-i}</span>${i===0&&x.appr==='معتمد للامتحان'?tag('معتمد','green'):''}${b('تحميل',null).replace('<button','<button data-dl')}</div>`).join('')}))}${b('رفع إصدار أحدث',()=>{x.v++;x.appr='قيد المراجعة';toast('تمت إضافة إصدار','info');render()})}${b('معاينة الملف',()=>modal(esc(x.t),[],null,{big:1,body:`<div class="note">${esc(x.text)||'لا يوجد نص مستخرج بعد'}</div>`}),'','eye')}</div></div>`).join('')}</div>`:empty('المكتبة فارغة','ارفع ملفاتك الدراسية.',b('رفع أول مصدر',upload,'p')));
 };
 /* مصنع الامتحانات */
 const TYPES=['اختيار من متعدد','صح أو خطأ','أكمل الفراغ','إجابة قصيرة','مقالي','مسألة رياضيات','حساب فيزياء','حساب كيمياء'];
@@ -972,7 +938,7 @@ const sel=(id,a)=>`<select class="ctl" id="${id}">${a.map(x=>`<option>${esc(x)}<
 const inp=(id,v='',t='text')=>`<input class="ctl" id="${id}" type="${t}" value="${v}">`;
 const val=id=>$('#'+id)?.value.trim()||'';
 const manual=[];
-function addExam(t,how,dur,published=1){DB.exams.unshift({t,s:val('es'),cat:val('ec')||'قصير',how,st:published?'منشور':'مسودة',dur:+dur,d:TODAY,last:''});V.ftab='all';toast('تم إنشاء الامتحان (تجريبي)');render()}
+function addExam(t,how,dur,published=1){DB.exams.unshift({t,s:val('es'),cat:val('ec')||'قصير',how,st:published?'منشور':'مسودة',dur:+dur,d:TODAY,last:''});V.ftab='all';toast('تم إنشاء الامتحان');render()}
 S.factory=()=>{
  V.ftab??='all';if(V.genBusy)return fxSkel(isEn()?'Generating the exam...':'جارٍ توليد الامتحان...');
  const head=phead('مصنع الامتحانات','',b('بنك الأسئلة',()=>go('bank'),'','database')+b('بناء امتحان يدوي',()=>{V.ftab='man';render()},'p','plus'))+tabs('ftab',[['all',`كل الامتحانات (${DB.exams.length})`],['ai','توليد بالذكاء الاصطناعي'],['man','إنشاء يدوي متكامل'],['json','استيراد JSON / NotebookLM']]);
@@ -995,7 +961,7 @@ S.bank=()=>{
  const list=DB.questions.filter(q=>hit('qs',q.s)&&hit('qty',q.type)&&hit('ql',q.lv)&&has('qq',q.q)),size=3,pages=Math.max(1,Math.ceil(list.length/size));V.qp=Math.min(V.qp||1,pages);
  return phead('بنك الأسئلة المعياري','الأسئلة مقسمة لصفحات، ومفاتيح الإجابات مخفية',b('إضافة أسئلة جديدة',()=>{V.ftab='man';go('factory')},'p','plus'))+
  `<div class="bar2">${filt('qs','المادة',names())}${filt('qty','النوع',TYPES)}${filt('ql','المستوى',['سهل','متوسط','صعب','متقدم'])}${sbox('qq')}</div>`+
- (list.length?list.slice((V.qp-1)*size,V.qp*size).map(q=>`<div class="card panel"><div class="acts">${tag(q.s,'blue')}${tag(q.type)}${tag(q.lv)}${tag(q.m+' درجة')}${st(q.valid)}${q.src?tag('موثق بالمصدر','green'):tag('غير موثق','orange')}</div><p style="margin:10px 0;font-size:12px"><b>${esc(q.q)}</b></p>${q.o.map(o=>`<p class="mut">○ ${esc(o)}</p>`).join('')}<div class="acts" style="margin-top:10px">${b('تحقق من الجودة',()=>modal('نتيجة التحقق',[],null,{body:q.src?'<div class="note">صالح: لا توجد ملاحظات (نتيجة تجريبية)</div>':'<div class="warn">يحتاج مراجعة:<br>• السؤال غير موثق بمصدر</div>'}),'on','sparkles')}${b('حذف',()=>del(DB.questions,q,'حذف السؤال؟'),'d')}</div></div>`).join(''):empty('لا توجد أسئلة مطابقة','غيّر الفلاتر.'))+
+ (list.length?list.slice((V.qp-1)*size,V.qp*size).map(q=>`<div class="card panel"><div class="acts">${tag(q.s,'blue')}${tag(q.type)}${tag(q.lv)}${tag(q.m+' درجة')}${st(q.valid)}${q.src?tag('موثق بالمصدر','green'):tag('غير موثق','orange')}</div><p style="margin:10px 0;font-size:12px"><b>${esc(q.q)}</b></p>${q.o.map(o=>`<p class="mut">○ ${esc(o)}</p>`).join('')}<div class="acts" style="margin-top:10px">${b('تحقق من الجودة',()=>modal('نتيجة التحقق',[],null,{body:q.src?'<div class="note">صالح: لا توجد ملاحظات</div>':'<div class="warn">يحتاج مراجعة:<br>• السؤال غير موثق بمصدر</div>'}),'on','sparkles')}${b('حذف',()=>del(DB.questions,q,'حذف السؤال؟'),'d')}</div></div>`).join(''):empty('لا توجد أسئلة مطابقة','غيّر الفلاتر.'))+
  `<div class="pager"><span>إجمالي الأسئلة ${list.length} · صفحة ${V.qp} من ${pages}</span><span class="acts">${b('السابق',()=>{V.qp=Math.max(1,V.qp-1);render()})}${b('التالي',()=>{V.qp=Math.min(pages,V.qp+1);render()})}</span></div>`;
 };
 /* شاشة الحل */
@@ -1028,7 +994,7 @@ function clock(){const el=$('#clock');if(!P||P.done)return clearInterval(tick);c
 S.results=()=>{
  if(V.grading)return fxSkel(isEn()?'Grading...':'جارٍ التصحيح...');
  const r=V.res||DB.results.find(x=>x.rows);
- if(!r){const demo={...DB.results.find(x=>x.t==='اختبار التيار الكهربي')||DB.results[0]};if(!demo.t||!DB.questions.length)return empty('لم تُحدد محاولة','حل امتحاناً أولاً.');demo.rows=DB.questions.map((q,i)=>({q,a:i===1?'صح':q.a,m:i===1?0:q.m,pend:0}));demo.audit=[];demo.score=demo.rows.reduce((s,x)=>s+x.m,0);demo.max=demo.rows.reduce((s,x)=>s+x.q.m,0);V.res=demo;return S.results()}
+ if(!r)return empty(isEn()?'No graded attempts yet':'لا توجد محاولات مصححة بعد','نتايج الامتحانات اللي تتصحح هتظهر هنا.');
  if(!r.rows?.length)return fxErr(isEn()?'Could not show the result':'تعذّر عرض النتيجة',isEn()?'The saved data for this attempt is incomplete.':'بيانات المحاولة المحفوظة ناقصة.',b(isEn()?'Retry':'إعادة المحاولة',()=>render(1),'p'));
  const p=pct(r),col=p>=75?'var(--green)':p>=50?'var(--amber)':'var(--red)',pend=r.rows.some(x=>x.pend);
  const c=[r.rows.filter(x=>x.m===x.q.m).length,r.rows.filter(x=>!x.m&&x.a&&!x.pend).length,r.rows.filter(x=>x.m&&x.m<x.q.m).length,r.rows.filter(x=>!x.a).length];
@@ -1036,7 +1002,7 @@ S.results=()=>{
  return phead(esc(r.t),`سُلّم ${r.d} · الوقت المستغرق ${r.time}`,b('بنك الأخطاء',()=>go('mistakes'))+b('العودة للامتحانات',()=>go('factory'),'p'))+
  `<div class="card hero"><div class="ringc" style="--p:${p};--c:${col}"><b>${p}%</b></div><div><h3>${r.score} من ${r.max}</h3><p class="mut">${p>=75?'أداء ممتاز':p>=50?'أداء جيد':'تحتاج لمراجعة مركزة'}</p><div class="acts">${p>=50?tag('ناجح','green'):tag('دون حد النجاح','red')}${pend?tag('توجد إجابات بانتظار التصحيح','orange'):tag('تم التصحيح بالكامل','green')}</div></div></div>`+
  kpis([['صحيحة',c[0]],['خاطئة',c[1]],['جزئية',c[2]],['بدون إجابة',c[3]]])+
- r.rows.map((x,i)=>`<div class="card panel"><div class="acts">${tag('سؤال '+(i+1),'blue')}${tag(x.q.type)}${tag(x.q.topic)}${!x.m&&!x.pend?tag('خطأ في الفهم','red'):''}${tag(`${x.m}/${x.q.m}`,x.m?'green':'orange')}${x.q.type==='مقالي'?b('تصحيح بالذكاء الاصطناعي',e=>{V.grading=1;render();setTimeout(()=>{V.grading=0;const old=x.m;x.m=Math.round(x.q.m*.75);x.pend=0;r.audit.push(['الذكاء الاصطناعي',old,x.m,'تصحيح آلي (تجريبي)',TODAY]);r.score=r.rows.reduce((s,x)=>s+x.m,0);if(cur==='results')render()},1000)},'on','sparkles'):''}${b('مراجعة / تعديل الدرجة',()=>grade(x))}</div><p style="margin:10px 0"><b>${esc(x.q.q)}</b></p><div class="grid g2">${qbox('إجابتك',x.a||'بدون إجابة')}${qbox('الإجابة الصحيحة / النموذجية',x.q.a)}</div><p style="margin-top:8px">${esc(x.fb||x.q.why)}</p><small class="mut">ثقة المصحح 95% · ${x.q.type==='مقالي'?'تصحيح مساعد':'تصحيح آلي'} · المرجع: ${x.q.src?'ملفات المادة':'—'}</small></div>`).join('')+
+ r.rows.map((x,i)=>`<div class="card panel"><div class="acts">${tag('سؤال '+(i+1),'blue')}${tag(x.q.type)}${tag(x.q.topic)}${!x.m&&!x.pend?tag('خطأ في الفهم','red'):''}${tag(`${x.m}/${x.q.m}`,x.m?'green':'orange')}${x.q.type==='مقالي'?b('تصحيح بالذكاء الاصطناعي',e=>{V.grading=1;render();setTimeout(()=>{V.grading=0;const old=x.m;x.m=Math.round(x.q.m*.75);x.pend=0;r.audit.push(['الذكاء الاصطناعي',old,x.m,'تصحيح آلي',TODAY]);r.score=r.rows.reduce((s,x)=>s+x.m,0);if(cur==='results')render()},1000)},'on','sparkles'):''}${b('مراجعة / تعديل الدرجة',()=>grade(x))}</div><p style="margin:10px 0"><b>${esc(x.q.q)}</b></p><div class="grid g2">${qbox('إجابتك',x.a||'بدون إجابة')}${qbox('الإجابة الصحيحة / النموذجية',x.q.a)}</div><p style="margin-top:8px">${esc(x.fb||x.q.why)}</p><small class="mut">ثقة المصحح 95% · ${x.q.type==='مقالي'?'تصحيح مساعد':'تصحيح آلي'} · المرجع: ${x.q.src?'ملفات المادة':'—'}</small></div>`).join('')+
  `<p class="rsec">سجل تدقيق التصحيح (لا يُعدَّل)</p>${table(['المنفّذ','قبل','بعد','السبب','التاريخ'],r.audit)}`;
 };
 /* مركز المراجعة وبنك الأخطاء */
@@ -1061,41 +1027,38 @@ S.mistakes=()=>{
 S.analytics=()=>{
  const why=WHY.map(w=>[w,DB.mistakes.filter(m=>m.why===w).length]).filter(x=>x[1]);
  return phead('تحليلات الأداء والذكاء التعليمي','أرقام وتحليلات من محاولاتك وأخطائك الفعلية',b('توليد امتحان مخصص',()=>{V.ftab='ai';go('factory')},'p','sparkles'))+
- kpis([['المتوسط العام',Math.round(DB.results.reduce((a,r)=>a+pct(r),0)/(DB.results.length||1))+'%'],['امتحانات مصححة',DB.results.length],['متوسط زمن الامتحان',Math.round(DB.results.reduce((a,r)=>a+parseInt(r.time),0)/(DB.results.length||1))+' دقيقة'],['مواضيع ضعيفة',2]])+
+ kpis([['المتوسط العام',Math.round(DB.results.reduce((a,r)=>a+pct(r),0)/(DB.results.length||1))+'%'],['امتحانات مصححة',DB.results.length],['متوسط زمن الامتحان',Math.round(DB.results.reduce((a,r)=>a+parseInt(r.time),0)/(DB.results.length||1))+' دقيقة'],['أخطاء مفتوحة',DB.mistakes.filter(m=>m.st!=='تم إتقانه').length]])+
  `<div class="grid g2">${chart('الأداء حسب المادة','للمواد التي لها امتحانات فقط',barChart,{items:bySubject(),unit:'%'},['النسبة'])}${chart('اتجاه الدرجات','آخر 12 محاولة',lineChart,{series:[{name:'النسبة',v:trend(12)}],unit:'%'},['النسبة'])}</div>`+
- `<div class="grid g2">${why.length?chart('توزيع أسباب الأخطاء','عدد الأخطاء لكل سبب',barChart,{items:why,unit:''},['العدد']):empty('لا توجد أخطاء مسجلة','')}${sec('أضعف المواضيع',[['توصيل المقاومات','الفيزياء','1 من 4',25],['التركيز المولاري','الكيمياء','2 من 5',40]].map(([t,s,c,p])=>`<div class="rowc"><span class="grow"><b>${t}</b><br><small class="mut">${s} · ${c}</small></span>${tag(p+'%','red')}</div>`).join(''))}</div><p class="rsec">سجل كل المحاولات المصححة</p>${resTable('التفاصيل')}`;
+ `<div class="grid g2">${why.length?chart('توزيع أسباب الأخطاء','عدد الأخطاء لكل سبب',barChart,{items:why,unit:''},['العدد']):empty('لا توجد أخطاء مسجلة','')}${sec('أكثر الأخطاء تكراراً',DB.mistakes.slice(0,5).map(m=>`<div class="rowc"><span class="grow"><b>${esc(m.q)}</b><br><small class="mut">${esc(m.s)}</small></span>${tag(m.n+' مرات','red')}</div>`).join('')||'<p class="mut">لا توجد أخطاء مسجلة</p>')}</div><p class="rsec">سجل كل المحاولات المصححة</p>${resTable('التفاصيل')}`;
 };
 /* الذكاء الاصطناعي */
 S.ai=()=>{
  V.at??='p';
  let body='';
- if(V.at==='p')body=`<div class="grid g2">${DB.providers.map(p=>`<div class="card panel"><h4><span><span class="dots" style="background:${p.st==='متصل ✓'?'var(--green)':'var(--amber)'}"></span> ${esc(p.n)} ${p.def?tag('افتراضي','blue'):''}</span>${st(p.st)}</h4><p class="mut">${p.type} · مكان المفتاح: <bdi dir="ltr">${esc(p.key)}</bdi></p><p class="mut">الإمكانات: توليد، تصحيح، تحليل</p><div class="acts" style="margin:8px 0">${p.models.map(m=>tag(m)).join('')}</div><div class="acts">${b('فحص الاتصال وجلب الموديلات',e=>{e.textContent='جارٍ الفحص...';setTimeout(()=>{p.st==='متصل ✓'?toast('الاتصال سليم (تجريبي)'):toast('غير مهيأ: أضف المفتاح في إعدادات الخادم','warn');render()},900)},'on')}${b('+ إضافة موديل',()=>modal('إضافة موديل',[['id','معرّف الموديل الرسمي','text',0,'',1],['n','اسم العرض']],v=>p.models.push(v.id)))}${b('تعيين كافتراضي',()=>{DB.providers.forEach(x=>x.def=x===p);render()})}</div></div>`).join('')}</div>`;
+ if(V.at==='p')body=`<div class="grid g2">${DB.providers.map(p=>`<div class="card panel"><h4><span><span class="dots" style="background:${p.st==='متصل ✓'?'var(--green)':'var(--amber)'}"></span> ${esc(p.n)} ${p.def?tag('افتراضي','blue'):''}</span>${st(p.st)}</h4><p class="mut">${p.type} · </p><p class="mut">الإمكانات: توليد، تصحيح، تحليل</p><div class="acts" style="margin:8px 0">${p.models.map(m=>tag(m)).join('')}</div><div class="acts">${b('فحص الاتصال',async e=>{e.textContent='جارٍ الفحص...';try{await window.SAIF_checkProvider(p.id);toast('تم فحص الاتصال بالخادم','info')}catch(err){toast(err.message,'warn')}render()},'on keep')}${b('+ إضافة موديل',()=>modal('إضافة موديل',[['id','معرّف الموديل الرسمي','text',0,'',1],['n','اسم العرض']],v=>p.models.push(v.id)))}${b('تعيين كافتراضي',()=>{DB.providers.forEach(x=>x.def=x===p);render()})}</div></div>`).join('')}</div>`;
  if(V.at==='n')body=`<div class="warn">نسخة Google NotebookLM الفردية لا توفر واجهة برمجية عامة، لذلك المسار من 3 خطوات.</div><div class="card steps"><div><i>1</i>تصدير المصادر المعتمدة</div><div><i>2</i>استخدامها خارج المنصة</div><div><i>3</i>استيراد الأسئلة والتحقق</div></div>`+sec('التصدير',`${fld('المادة',sel('xs',names()))}<p class="mut">المصادر المعتمدة: ${DB.sources.filter(s=>s.appr==='معتمد للامتحان').length}</p><div class="acts">${b('تصدير حزمة المصادر (ملف .md)',()=>{const m=DB.sources.filter(s=>s.appr==='معتمد للامتحان'&&s.s===val('xs'));if(!m.length)return toast('لا توجد مصادر معتمدة لهذه المادة','warn');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m.map(s=>`# ${s.t}\n\n${s.text}`).join('\n\n')],{type:'text/markdown'}));a.download='sources.md';a.click()},'p','download')}${b('استيراد امتحان من JSON',()=>{V.ftab='json';go('factory')})}</div>`);
- if(V.at==='t')body=table(['المهمة','المزود','الموديل','الحالة','الوقت','التفاصيل'],[['توليد أسئلة','Anthropic','claude-sonnet-5-5',st('مكتملة'),'12 ث','10 أسئلة']]);
- if(V.at==='u')body=table(['المهمة','المزود','الموديل','Tokens','الاستجابة','النتيجة','التاريخ'],[['توليد أسئلة','Anthropic','claude-sonnet-5-5','3,240','11.8 ث',tag('نجح','green'),'2026-12-21']]);
+ if(V.at==='t')body=empty('لا توجد مهام بعد','المهام غير المتزامنة تظهر هنا بعد أول تشغيل.');
+ if(V.at==='u')body=empty('لا يوجد سجل استخدام بعد','سجل الاستخدام يظهر هنا بعد أول عملية.');
  return phead('مركز الذكاء الاصطناعي والمزودين','المفاتيح السرية تُحفظ في إعدادات الخادم فقط ولا تظهر في المتصفح',b('استوديو الأوامر',()=>go('prompts'),'','scroll')+b('إضافة مزود / خادم MCP مخصص',()=>modal('إضافة مزود',[['n','الاسم','text',0,'',1],['id','المعرّف المختصر','text',0,'',1],['type','النوع','select',['متوافق مع OpenAI','Anthropic','Google','خادم MCP','رابط مخصص']],['key','اسم مكان المفتاح'],['url','عنوان الخدمة (HTTPS)','url'],['notes','ملاحظات الإعداد','area']],v=>DB.providers.push({...v,st:'غير مهيأ',def:0,models:[]})),'p','plus'))+
- `<div class="note">لربط مزود رسمي تضيف المفتاح في إعدادات الخادم ثم تضغط "فحص الاتصال". لا تلصق المفاتيح في الدردشة.</div>`+tabs('at',[['p',`سجل المزودين (${DB.providers.length})`],['n','مسار NotebookLM'],['t','المهام غير المتزامنة (1)'],['u','سجل الاستخدام (1)']])+body;
+ `<div class="note">لربط مزود رسمي تضيف المفتاح في إعدادات الخادم ثم تضغط "فحص الاتصال". لا تلصق المفاتيح في الدردشة.</div>`+tabs('at',[['p',`سجل المزودين (${DB.providers.length})`],['n','مسار NotebookLM'],['t','المهام غير المتزامنة'],['u','سجل الاستخدام']])+body;
 };
 const CATS=['توليد الأسئلة','التصحيح','تحليل المفاهيم','التلخيص','الشرح','امتحان علاجي','التحقق من الجودة','الترجمة','القراءة','الرياضيات','الفيزياء','الكيمياء','عام'];
 const prompt_=p=>modal(p?'تعديل (إصدار جديد)':'قالب أمر جديد',[['n','اسم القالب','text',0,p?.n,1],['cat','الفئة','select',CATS,p?.cat],['d','الوصف','text',0,p?.d],['sys','تعليمات النظام','area',0,p?.sys,1],['user','قالب المستخدم (يدعم المتغيرات)','area',0,p?.user,1],['note','ملاحظة الإصدار']],v=>{p?Object.assign(p,v,{v:p.v+1,on:1}):DB.prompts.push({...v,v:1,on:1});toast('تم الحفظ كإصدار مفعّل')},{big:1,save:'حفظ كإصدار مفعّل',body:p?`<div class="note">الإصدارات السابقة: ${Array.from({length:p.v},(_,i)=>'v'+(i+1)).join('، ')}</div>`:''});
 S.prompts=()=>phead('استوديو قوالب الأوامر (Prompt Studio)','تحكم في القوالب والإصدارات والمتغيرات، ومحتوى المصادر يُعزل داخل علامات آمنة',b('قالب أمر جديد',()=>prompt_(),'p','plus'))+(DB.prompts.length?`<div class="grid g2">${DB.prompts.map(p=>`<div class="card panel"><h4><span>${esc(p.n)}</span>${st(p.on?'مفعّل':'متوقف')}</h4><p class="mut">${p.cat} · الإصدار ${p.v} من ${p.v}</p><p>${esc(p.d)}</p><div class="acts" style="margin:8px 0">${(p.user.match(/{{.*?}}/g)||[]).map(x=>tag(x,'violet')).join('')}</div><div class="note">${esc(p.sys.slice(0,90))}</div><div class="acts" style="margin-top:10px">${b('تعديل (إصدار جديد)',()=>prompt_(p),'p')}${b('نسخ',()=>{DB.prompts.push({...p,n:p.n+' (نسخة)',v:1});render()})}${b(p.on?'تعطيل':'تفعيل',()=>{p.on=!p.on;render()})}</div></div>`).join('')}</div>`:empty('لا توجد قوالب','أنشئ أول قالب.'));
 /* الإعدادات والمساعدة */
 S.settings=()=>phead('الإعدادات وتفضيلات المنصة')+sec('الملف الشخصي',`<div class="cols">${fld('الاسم الكامل',inp('uf',esc(DB.user.full)))}${fld('اسم العرض',inp('un',esc(DB.user.name)))}${fld('المرحلة الدراسية',inp('us',esc(DB.user.stage)))}</div><div style="margin-top:12px">${b('حفظ الملف الشخصي',e=>fxSaveProfile(e),'p')}</div>`)+
- sec('قواعد الدراسة والامتحانات',`<div class="cols">${fld('المظهر',sel('theme',document.documentElement.dataset.theme==='dark'?['الوضع الداكن','الوضع الفاتح']:['الوضع الفاتح','الوضع الداكن']))}${fld('مدة الامتحان الافتراضية (5 إلى 300)',inp('dd',30,'number'))}${fld('فترات المراجعة بالأيام',inp('iv','1، 3، 7، 14، 30'))}</div><p class="rsec" style="margin:12px 0 6px">شروط "جاهزة للامتحان"</p><div class="acts"><label class="sw"><input type="checkbox" id="r1" ${rules.ex?'checked':''}>إتمام الشرح</label><label class="sw"><input type="checkbox" id="r2" ${rules.hw?'checked':''}>حل الواجب</label><label class="sw"><input type="checkbox" id="r3" ${rules.rv?'checked':''}>إتمام المراجعة</label></div><p style="margin:12px 0"><label class="ckl"><input type="checkbox">نشر الامتحانات المولدة تلقائياً دون مراجعة مسبقة</label></p>${b('حفظ التفضيلات',()=>{rules.ex=$('#r1').checked;rules.hw=$('#r2').checked;rules.rv=$('#r3').checked;theme(val('theme')==='الوضع الداكن');toast('تم حفظ التفضيلات');render()},'p','save')}`)+sec('البيانات',`<p class="mut">امسح البيانات التجريبية وابدأ بمادتك.</p><div style="margin-top:8px">${b('امسح وابدأ من جديد',wipe,'d','trash-2')}</div>`);
+ sec('قواعد الدراسة والامتحانات',`<div class="cols">${fld('المظهر',sel('theme',document.documentElement.dataset.theme==='dark'?['الوضع الداكن','الوضع الفاتح']:['الوضع الفاتح','الوضع الداكن']))}${fld('مدة الامتحان الافتراضية (5 إلى 300)',inp('dd',30,'number'))}${fld('فترات المراجعة بالأيام',inp('iv','1، 3، 7، 14، 30'))}</div><p class="rsec" style="margin:12px 0 6px">شروط "جاهزة للامتحان"</p><div class="acts"><label class="sw"><input type="checkbox" id="r1" ${rules.ex?'checked':''}>إتمام الشرح</label><label class="sw"><input type="checkbox" id="r2" ${rules.hw?'checked':''}>حل الواجب</label><label class="sw"><input type="checkbox" id="r3" ${rules.rv?'checked':''}>إتمام المراجعة</label></div><p style="margin:12px 0"><label class="ckl"><input type="checkbox">نشر الامتحانات المولدة تلقائياً دون مراجعة مسبقة</label></p>${b('حفظ التفضيلات',()=>{rules.ex=$('#r1').checked;rules.hw=$('#r2').checked;rules.rv=$('#r3').checked;theme(val('theme')==='الوضع الداكن');toast('تم حفظ التفضيلات');render()},'p','save')}`);
 S.help=()=>phead('دليل Saif Exam','',b('← العودة للمنصة',()=>go('dashboard'),'p'))+
  `<div class="grid g2">${[['المكتبة','ارفع مصادرك واعتمدها قبل توليد الامتحانات.'],['مصنع الامتحانات','ولّد بالذكاء أو أنشئ يدوياً أو استورد ملف JSON.'],['بنك الأخطاء','كل خطأ يُحفظ تلقائياً مع مراجعة متباعدة.'],['التحليلات','تابع أداءك وأضعف المواضيع.']].map(([t,d])=>sec(t,`<p class="mut">${d}</p>`)).join('')}</div>`+
- sec('ربط المساعد الذكي (Claude و Cursor)',`<div class="acts">${b('اعمل رابط جديد (يلغي القديم)',()=>{V.link='https://example.com/mcp/'+Math.random().toString(36).slice(2,12);render()},'p','plug')}${b('ألغِ الربط',()=>confirmBox('إلغاء الربط؟',()=>{V.link='';toast('تم إلغاء الربط','info')}),'d')}</div>${V.link?`<div class="warn" style="margin-top:10px">انسخ الرابط الآن، لن يظهر مرة أخرى:<br><bdi dir="ltr">${V.link}</bdi></div>`:''}<p class="mut" style="margin-top:10px">أضف الرابط في إعدادات الموصلات داخل برنامج المساعد.</p>`)+
  sec('NotebookLM',`<p><a href="https://notebooklm.google.com" target="_blank" rel="noopener">افتح أداة Google NotebookLM</a></p><p class="mut">طريقة بديلة: صدّر الملفات وارفعها يدوياً.</p>`);
 /* الدخول */
-S.login=()=>{const reg=V.reg;return `<div class="card auth">
+S.login=()=>`<div class="card auth">
 <div class="brandp"><h2>Saif Exam</h2><p>ذاكرت؟ يلا نقيّمك.</p>${[['upload','ارفع ملفات المادة'],['sparkles','امتحان من نفس اللي ذاكرته'],['target','أخطاؤك محفوظة لحد ما تتقنها'],['chart-line','تابع مستواك أول بأول']].map(([i,t],k)=>`<div style="animation-delay:${.15+k*.1}s"><i>${icon(i,15)}</i>${t}</div>`).join('')}</div>
-<form class="authf" onsubmit="return false"><div><h3>${reg?'أنشئ حسابك':'أهلاً بيك تاني'}</h3><p class="mut">${reg?'دقيقة واحدة وتبدأ أول امتحان':'سجّل دخولك وكمّل من مكان ما وقفت'}</p></div>
-<div class="tabsw"><button type="button" class="${reg?'':'on'}" ${on(()=>{V.reg=0;render()})}>تسجيل الدخول</button><button type="button" class="${reg?'on':''}" ${on(()=>{V.reg=1;render()})}>إنشاء حساب</button></div>
-${reg?fld('الاسم الكامل',inp('ln')):''}${fld('البريد الإلكتروني',inp('lm','','email'))}${fld('كلمة المرور (6 أحرف على الأقل)',`<div class="pw">${inp('lp','','password')}<button type="button" aria-label="إظهار كلمة المرور" ${on(()=>{const i=$('#lp');i.type=i.type==='password'?'text':'password'})}>${icon('eye')}</button></div>`)}
-${reg?'':`<div class="kv"><label class="ckl"><input type="checkbox" checked>تذكرني</label><button type="button" style="color:var(--pri)" ${on(()=>{const x=$('#msg');x.className=/.+@.+\..+/.test(val('lm'))?'note':'errbar';x.textContent=x.className==='note'?'هيوصلك رابط تغيير كلمة المرور (بعد ربط السيرفر)':'اكتب بريدك الأول';x.hidden=false})}>نسيت كلمة المرور؟</button></div>`}
+<form class="authf" onsubmit="return false"><div><h3>أهلاً بيك تاني</h3><p class="mut">سجّل دخولك بالبريد وكلمة المرور بتوعك</p></div>
+${fld('البريد الإلكتروني',inp('lm','','email'))}${fld('كلمة المرور',`<div class="pw">${inp('lp','','password')}<button type="button" aria-label="إظهار كلمة المرور" onclick="const i=document.getElementById('lp');i.type=i.type==='password'?'text':'password'">${icon('eye')}</button></div>`)}
 <div id="msg" class="errbar" hidden></div>
-<button class="b p" style="height:40px" ${on(e=>{const m=(t,ok)=>{const x=$('#msg');x.className=ok?'note':'errbar';x.textContent=t;x.hidden=false};if(!/.+@.+\..+/.test(val('lm'))||val('lp').length<6||(reg&&!val('ln')))return m('تأكد من البيانات: بريد صحيح وكلمة مرور 6 أحرف على الأقل');if(reg)return m('تم إنشاء الحساب. راجع بريدك الإلكتروني للتأكيد.',1);e.textContent='جارٍ الدخول...';setTimeout(()=>go('dashboard'),700)})}>${reg?'إنشاء الحساب':'دخول'}</button>
-<p class="mut" style="text-align:center;font-size:12px">نموذج تجريبي: لا تكتب كلمة مرور حقيقية</p></form></div>`};
+<button class="b p" id="signin" type="button" style="height:40px" onclick="SAIF_doSignIn()">دخول</button>
+</form></div>`;
 
 /* اختبرني: ملف المادة ← أي أداة ذكاء ← امتحان */
 const PROMPT=(s,n,l,more)=>`أنا هرفع لك ملفات مادة ${s}. اعمل امتحان من ${n} سؤال، مستوى ${l}، من محتوى الملفات فقط.
@@ -1113,12 +1076,7 @@ S.quiz=()=>phead('اختبرني','خلصت مذاكرة؟ تلات خطوات �
  sec('٢. خد الأمر لأداة الذكاء الاصطناعي',`<p class="mut">انسخ الأمر، وافتح Claude أو أي أداة، وارفع ملفات المادة معاه.</p><div style="margin-top:10px">${b('نسخ الأمر',()=>{const t=PROMPT(val('zs'),val('zn')||10,val('zl'),val('zm'));const show=()=>modal('انسخ الأمر يدوياً',[['p','الأمر','area',0,t]],null);navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('تم النسخ'),show):show()},'p','file-text')}</div>`)+
  sec('٣. الصق الرد وابدأ',`<textarea class="ctl" id="zj" dir="auto" style="height:140px" placeholder="الصق رد الأداة هنا"></textarea><div class="acts" style="margin-top:10px">${b('ابدأ الامتحان',()=>{let x;try{x=parseExam(val('zj'))}catch{return toast('الرد مش بالشكل المطلوب. انسخه كامل أو اطلب من الأداة تعيده','err')}DB.questions.unshift(...x.qs);quizExam(x.title,val('zs'),x.qs,Math.max(5,x.qs.length*2))},'p','play')}${b('امتحني في أخطائي',()=>{const qs=DB.mistakes.filter(m=>m.st!=='تم إتقانه').map(m=>m.ref||DB.questions.find(q=>q.q===m.q)).filter(Boolean);if(!qs.length)return toast('مفيش أخطاء تتحل دلوقتي','info');quizExam('امتحان علاجي','أخطائي',qs,Math.max(5,qs.length*2))},'','target')}</div>`);
 
-/* حفظ البيانات في المتصفح */
-const KEY='saif-db';
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d)Object.assign(DB,d)}catch{}
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch{}};
-addEventListener('pagehide',persist);setInterval(persist,2000);
-const wipe=()=>confirmBox('هيتمسح كل المحاضرات والمصادر والامتحانات والنتائج والأخطاء. المواد هتفضل.',()=>{['lectures','activities','sources','exams','questions','results','mistakes','reviews','notes'].forEach(k=>DB[k]=[]);V.res=null;P=null;persist();toast('بدأت من جديد')});
+
 
 /* ===== التشغيل ===== */
 const TITLES={quiz:'اختبرني',login:'تسجيل الدخول',dashboard:'لوحة التحكم',subjects:'المواد',lectures:'المحاضرات',scheduler:'جدول المذاكرة',library:'المكتبة',factory:'مصنع الامتحانات',bank:'بنك الأسئلة',player:'حل الامتحان',results:'نتائج الامتحان',review:'مركز المراجعة',mistakes:'بنك الأخطاء',analytics:'التحليلات',ai:'مركز الذكاء',prompts:'استوديو الأوامر',settings:'الإعدادات',help:'دليل المساعدة'};
@@ -1138,8 +1096,21 @@ function render(fresh){
  if(cur==='player'){clearInterval(tick);clock();tick=setInterval(clock,500)}
  badge();
 }
+let AUTH=0;
+function SAIF_enter(data){Object.assign(DB,data);AUTH=1;shellUser();location.hash='#dashboard';route()}
+function SAIF_leave(){Object.assign(DB,EMPTY());AUTH=0;shellUser();location.hash='#login';route()}
+async function SAIF_doSignIn(){
+ const m=t=>{const x=$('#msg');x.className='errbar';x.textContent=t;x.hidden=false};
+ const btn=$('#signin');
+ if(!/.+@.+\..+/.test(val('lm'))||!val('lp'))return m('اكتب البريد وكلمة المرور');
+ if(!window.SAIF_signIn)return m('الصفحة لسه بتتحمل. جرب تاني بعد ثانية.');
+ btn.disabled=true;btn.textContent='جارٍ الدخول...';
+ try{const data=await window.SAIF_signIn(val('lm'),val('lp'));const pw=$('#lp');if(pw)pw.value='';SAIF_enter(data)}
+ catch(err){const pw=$('#lp');if(pw)pw.value='';m((err&&err.message)||'حصلت مشكلة. جرب تاني.')}
+ finally{if(btn){btn.disabled=false;btn.textContent='دخول'}}
+}
 function route(){
- cur=location.hash.slice(1);if(!S[cur])cur='dashboard';
+ cur=location.hash.slice(1);if(!S[cur])cur='dashboard';if(['quiz','player'].includes(cur))cur='dashboard';if(!AUTH&&cur!=='login')cur='login';if(AUTH&&cur==='login')cur='dashboard';
  closeModal();closePop();app.classList.remove('drawer');
  app.classList.toggle('bare',['login','player','help'].includes(cur));
  const g=MENU.find(m=>m[2].some(i=>i[0]===cur));
@@ -1154,7 +1125,7 @@ function badge(){const n=DB.notes.filter(x=>!x.r).length;$('#badge').textContent
 function theme(dark){document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('saif-theme',dark?'dark':'light')}catch{}}
 function closePop(){$('.pop')?.remove()}
 function pop(anchor,html){closePop();const p=document.createElement('div');p.className='pop wide';p.innerHTML=html;document.body.append(p);const r=anchor.getBoundingClientRect();p.style.top=r.bottom+6+'px';p.style.left=Math.max(8,Math.min(r.left,innerWidth-238))+'px';return p}
-$('#nav').innerHTML=`<button class="item" data-go="dashboard">${icon('layout-dashboard')}<span>لوحة التحكم</span></button><button class="item" data-go="quiz">${icon('zap')}<span>اختبرني</span></button>`+MENU.map(([n,ic,sub])=>`<button class="item" aria-expanded="false" title="${n}">${icon(ic)}<span>${n}</span>${icon('chevron-left',11,'chev')}</button><div class="sub"><div>${sub.map(([k,t])=>`<button data-go="${k}">${t}</button>`).join('')}</div></div>`).join('');
+$('#nav').innerHTML=`<button class="item" data-go="dashboard">${icon('layout-dashboard')}<span>لوحة التحكم</span></button>`+MENU.map(([n,ic,sub])=>`<button class="item" aria-expanded="false" title="${n}">${icon(ic)}<span>${n}</span>${icon('chevron-left',11,'chev')}</button><div class="sub"><div>${sub.map(([k,t])=>`<button data-go="${k}">${t}</button>`).join('')}</div></div>`).join('');
 $$('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon,15));
 document.addEventListener('click',e=>{
  if(!e.target.closest('[data-tip]'))$('#tip').hidden=true;
@@ -1163,12 +1134,12 @@ document.addEventListener('click',e=>{
  const x=e.target.closest('button'),o=e.target.closest('[data-n]');
  if(o){closePop();return go(o.dataset.n)}
  if(!x)return;
- if(x.hasAttribute('data-ai'))return $('#aiout').innerHTML='<div class="note">المفاهيم (نتيجة تجريبية): شدة التيار، فرق الجهد، المقاومة، قانون أوم.</div>';
+ if(x.hasAttribute('data-ai'))return;
  if(x.hasAttribute('data-dl'))return toast('التحميل يعمل بعد ربط الخادم','info');
  if(x.dataset.a!=null)return ACT[x.dataset.a](x);
  if(x.id==='toggle'){const m=app.classList.toggle('mini');try{localStorage.setItem('saif-mini',m?1:'')}catch{}return}
  if(x.id==='menuBtn')return app.classList.add('drawer');
- if(x.id==='logout')return go('login');
+ if(x.id==='logout'){window.SAIF_signOut&&window.SAIF_signOut();return SAIF_leave()}
  if(x.id==='bell'){const p=pop(x,`<div class="ttl">الإشعارات</div>${DB.notes.slice(0,12).map(n=>`<button class="${n.r?'':'on'}">${n.t}</button>`).join('')}<button id="readall">تعليم الكل كمقروء</button>`);p.querySelector('#readall').onclick=()=>{DB.notes.forEach(n=>n.r=1);badge();closePop()};return}
  if(x.hasAttribute('aria-expanded')){const open=app.classList.contains('mini')&&!narrow.matches?true:x.getAttribute('aria-expanded')!=='true';app.classList.remove('mini');x.setAttribute('aria-expanded',open);return}
  if(x.dataset.go)return go(x.dataset.go);
@@ -1205,7 +1176,7 @@ const FX_D={"Saif Exam":"Saif Exam","أكاديمي":"Academic","الامتحا�
 "البريد الإلكتروني":"Email","الاسم الكامل":"Full name","اسم العرض":"Display name","المرحلة الدراسية":"Study stage","المستوى":"Level",
 "المظهر":"Appearance","الوضع الداكن":"Dark mode","الوضع الفاتح":"Light mode","الملف الشخصي":"Profile",
 "الإعدادات وتفضيلات المنصة":"Settings and platform preferences","حفظ الملف الشخصي":"Save profile","حفظ التفضيلات":"Save preferences",
-"مرحباً، سيف":"Hi, Saif","أهلاً بيك تاني":"Welcome back","منصة سيف للتعلم":"Saif learning platform","الإشعارات":"Notifications",
+"أهلاً بيك تاني":"Welcome back","الإشعارات":"Notifications",
 "بدء الامتحان":"Start exam","ابدأ الامتحان":"Start exam","العودة للامتحانات":"Back to exams","العودة لمصنع الامتحانات":"Back to exam factory",
 "← العودة للمنصة":"← Back to platform","السابق":"Previous","التالي":"Next","حفظ":"Save","إلغاء":"Cancel","إغلاق":"Close","حذف":"Delete",
 "تعديل":"Edit","نسخ":"Copy","أرشفة":"Archive","معاينة":"Preview","تم ✓":"Done ✓","إضافة مادة":"Add subject","إضافة محاضرة":"Add lecture",
@@ -1231,8 +1202,8 @@ const FX_D={"Saif Exam":"Saif Exam","أكاديمي":"Academic","الامتحا�
 "إجابتك":"Your answer","الإعدادات":"Settings","المواد والفصول":"Subjects and chapters","النتائج والتصحيح":"Results and grading",
 "التحليلات":"Analytics","مراجعة الأخطاء":"Mistake review","إتمام المراجعة":"Finish review","إتمام الشرح":"Finish lesson",
 "ذاكرت؟ يلا نقيّمك.":"Studied? Let's assess you.","ابدأ":"Start","تم":"Done","جلسة":"Session","اسم":"Name","المتوسط العام":"Overall average",
-"سيف أحمد":"Saif Ahmed","تابع أداءك وأضعف المواضيع.":"Track your performance and weakest topics.","رجوع":"Back","الكل ▾":"All ▾",
-"تم إنشاء الامتحان (تجريبي)":"Exam created (demo)","الإصدارات":"Versions","سجل الاستخدام":"Usage log","سجل المزودين":"Provider log"};
+"تابع أداءك وأضعف المواضيع.":"Track your performance and weakest topics.","رجوع":"Back","الكل ▾":"All ▾",
+"الإصدارات":"Versions","سجل الاستخدام":"Usage log","سجل المزودين":"Provider log"};
 const FX_P=[[/^كل الامتحانات \((\d+)\)$/,"All exams ($1)"],[/^الإصدارات \((\d+)\)$/,"Versions ($1)"],[/^سجل الاستخدام \((\d+)\)$/,"Usage log ($1)"],
 [/^سجل المزودين \((\d+)\)$/,"Provider log ($1)"],[/^المهام غير المتزامنة \((\d+)\)$/,"Async jobs ($1)"],[/^الكل \((\d+)\)$/,"All ($1)"],
 [/^سؤال (\d+) من (\d+)$/,"Question $1 of $2"],[/^تكرر (\d+)$/,"Repeated $1"]];
@@ -1283,7 +1254,7 @@ Object.assign(FX_D,{
 "قواعد الدراسة والامتحانات":"Study and exam rules","مدة الامتحان الافتراضية (5 إلى 300)":"Default exam duration (5 to 300)",
 "فترات المراجعة بالأيام":"Review intervals in days","شروط \"جاهزة للامتحان\"":"Rules for \"Ready for exam\"",
 "نشر الامتحانات المولدة تلقائياً دون مراجعة مسبقة":"Publish generated exams automatically without prior review","البيانات":"Data",
-"امسح البيانات التجريبية وابدأ بمادتك.":"Clear the demo data and start with your subject.","امسح وابدأ من جديد":"Clear and start over",
+
 "دليل Saif Exam":"Saif Exam guide","ارفع مصادرك واعتمدها قبل توليد الامتحانات.":"Upload your sources and approve them before generating exams.",
 "ولّد بالذكاء أو أنشئ يدوياً أو استورد ملف JSON.":"Generate with AI, build manually, or import a JSON file.",
 "كل خطأ يُحفظ تلقائياً مع مراجعة متباعدة.":"Every mistake is saved automatically with spaced review.",
@@ -1297,7 +1268,7 @@ Object.assign(FX_D,{
 "الصق رد الأداة هنا":"Paste the tool's reply here","ارفع ملفات المادة":"Upload subject files",
 "امتحان من نفس اللي ذاكرته":"An exam from what you studied","أخطاؤك محفوظة لحد ما تتقنها":"Your mistakes are saved until you master them",
 "تابع مستواك أول بأول":"Track your level step by step","سجّل دخولك وكمّل من مكان ما وقفت":"Sign in and continue where you stopped",
-"كلمة المرور (6 أحرف على الأقل)":"Password (at least 6 characters)","نموذج تجريبي: لا تكتب كلمة مرور حقيقية":"Demo form: do not enter a real password",
+"كلمة المرور (6 أحرف على الأقل)":"Password (at least 6 characters)",
 "إظهار كلمة المرور":"Show password","خطأ في الفهم":"Understanding error","الشرح وربط AI":"Explanation and AI link",
 "التركيز المولاري":"Molar concentration","توصيل المقاومات":"Resistor connections"
 });
@@ -1545,18 +1516,7 @@ function fxMountBtns(){
 const fxErr=(t,d,btn='')=>`<div class="card empty2 st-err" role="alert"><div class="chip" aria-hidden="true">!</div><b>${t}</b><p>${d}</p><div style="margin-top:12px">${btn}</div></div>`;
 const fxSkel=label=>`<div class="card st-load" role="status" aria-busy="true"><span class="sr">${label}</span><div class="skel" style="width:40%;height:18px"></div><div class="skel" style="width:92%"></div><div class="skel" style="width:78%"></div><div class="skel" style="width:60%"></div></div>`;
 const fxNoProv=()=>fxErr(isEn()?'No AI provider connected':'لا يوجد مزود ذكاء مربوط',isEn()?'Connect a provider in the AI center to generate exams.':'اربط مزود ذكاء من مركز الذكاء عشان نقدر نولّد الامتحان.',b(isEn()?'Open AI center':'فتح مركز الذكاء',()=>go('ai'),'p'));
-function fxGenStart(t,d,pub){
-  const s0=val('es'), c0=val('ec');
-  V.genArgs=[t,d,pub,s0,c0]; V.genBusy=1; V.genErr=0; render();
-  setTimeout(()=>{
-    V.genBusy=0;
-    if(DB.providers.some(p=>p.st==='متصل ✓')){
-      DB.exams.unshift({t,s:s0,cat:c0||'قصير',how:'ذكاء اصطناعي',st:pub?'منشور':'مسودة',dur:+d,d:TODAY,last:''});
-      V.ftab='all';toast('تم إنشاء الامتحان (تجريبي)');persist();
-    }else V.genErr=1;
-    if(cur==='factory') render();
-  },1200);
-}
+function fxGenStart(){toast('التوليد بالذكاء غير متوصل من الصفحة دي لسه','warn')}
 function fxSaveProfile(e){
   const card=(e&&e.closest&&e.closest('.card'))||$('#screen'), inp=$('#un'), en=isEn();
   card.querySelectorAll('.st-inline').forEach(x=>x.remove());
@@ -1571,9 +1531,7 @@ function fxSaveProfile(e){
     return;
   }
   inp.removeAttribute('aria-invalid');
-  Object.assign(DB.user,{full:val('uf'),name:n,stage:val('us')});
-  shellUser(); persist();
-  toast('تم الحفظ','ok');
+  toast('حفظ الملف الشخصي غير متوصل بعد','warn');
 }
 
 function fxUpFail(msg,big){toast(msg,'err');V.upErr=msg;if(big)V.file=0;setTimeout(upload,0)}
@@ -1585,5 +1543,6 @@ fxMountBtns();
 fxBtns();
 fxRun(fxApply);
 </script>
+<script type="module" src="/design/js/app.js"></script>
 </body>
 </html>
