@@ -238,3 +238,42 @@
 .review-question-card.incorrect { border-inline-start-color: var(--error-solid); }
 .review-question-card.partial { border-inline-start-color: var(--warning-solid); }
 .review-question-card.pending { border-inline-start-color: var(--info); }
+
+/* Phone exam player (720px and below): compact top bar, and the
+   previous / next row stays at the bottom of the question so it can be
+   reached with one thumb. */
+@media (max-width: 720px) {
+  .exam-topbar {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+  .exam-topbar > div:last-child {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .exam-timer { min-width: 88px; font-size: 1rem; }
+  .exam-layout { padding: var(--space-3); gap: var(--space-3); }
+
+  .question-stage > div:last-child {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 2;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-3);
+    margin-inline: calc(var(--space-4) * -1);
+    margin-block-end: calc(var(--space-4) * -1);
+    padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--border-subtle) !important;
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  }
+  .question-stage > div:last-child .btn {
+    min-height: 52px;
+    width: 100%;
+    font-size: 1rem;
+  }
+  .question-stage > div:last-child .btn:only-child { grid-column: 1 / -1; }
+}

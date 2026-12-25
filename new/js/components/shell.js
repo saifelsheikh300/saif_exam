@@ -167,15 +167,24 @@ export async function mountShell({ activePage, pageTitle, breadcrumbs = [] }) {
     localStorage.setItem('saif_sidebar_collapsed', isCollapsed ? '1' : '0');
   });
 
-  document.getElementById('btn-mobile-menu')?.addEventListener('click', () => {
-    sidebar.classList.add('mobile-open');
-    backdrop.classList.add('open');
+  const menuBtn = document.getElementById('btn-mobile-menu');
+  const setDrawer = (open) => {
+    sidebar.classList.toggle('mobile-open', open);
+    backdrop.classList.toggle('open', open);
+    menuBtn?.setAttribute('aria-expanded', String(open));
+    if (!open && menuBtn && menuBtn.offsetParent !== null && sidebar.contains(document.activeElement)) menuBtn.focus();
+  };
+  menuBtn?.setAttribute('aria-expanded', 'false');
+  menuBtn?.setAttribute('aria-controls', 'app-sidebar');
+  menuBtn?.addEventListener('click', () => setDrawer(!sidebar.classList.contains('mobile-open')));
+  backdrop?.addEventListener('click', () => setDrawer(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar.classList.contains('mobile-open')) setDrawer(false);
   });
-
-  backdrop?.addEventListener('click', () => {
-    sidebar.classList.remove('mobile-open');
-    backdrop.classList.remove('open');
+  sidebar.addEventListener('click', (e) => {
+    if (e.target.closest('a[href]') && window.matchMedia('(max-width: 980px)').matches) setDrawer(false);
   });
+  window.matchMedia('(min-width: 981px)').addEventListener('change', (e) => { if (e.matches) setDrawer(false); });
 
   document.getElementById('btn-logout')?.addEventListener('click', () => signOut());
 

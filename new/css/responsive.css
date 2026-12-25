@@ -22,8 +22,10 @@
     width: min(296px, 86vw);
     flex-basis: auto;
     height: 100dvh;
+    max-width: 100vw;
     transform: translateX(var(--drawer-hidden));
-    transition: transform var(--t-slow) var(--ease), box-shadow var(--t-base);
+    visibility: hidden;
+    transition: transform var(--t-slow) var(--ease), visibility 0s linear var(--t-slow), box-shadow var(--t-base);
     box-shadow: var(--shadow-lg);
     border-inline-end: 1px solid var(--border-subtle);
   }
@@ -33,13 +35,19 @@
   .sidebar.collapsed .sidebar-user-meta,
   .sidebar.collapsed .sidebar-brand-text { display: revert; }
   .sidebar.collapsed .nav-item { justify-content: flex-start; padding-inline: var(--space-3); }
-  .sidebar.mobile-open { transform: translateX(0); }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform var(--t-slow) var(--ease), visibility 0s, box-shadow var(--t-base);
+  }
+  #btn-collapse-sidebar { display: none; }
 
   .main-wrapper { width: 100%; }
 
   .icon-btn.mobile-menu-btn { display: inline-grid; }
 
-  .global-search { flex-basis: 220px; }
+  .topbar-end { min-width: 0; }
+  .global-search { flex: 0 1 220px; }
 
   .exam-layout { grid-template-columns: minmax(0, 1fr); }
   .exam-navigator { position: static; }
@@ -56,7 +64,14 @@
   }
   .topbar-start { flex: 1 1 auto; }
   .topbar-end { margin-inline-start: auto; }
-  .global-search { order: 3; flex: 1 0 100%; }
+  .topbar-end {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-inline-start: 0;
+  }
+  .global-search { order: -1; flex: 1 0 100%; }
+  .global-search input { font-size: 16px; }
 
   .page-content {
     padding: var(--space-4) var(--space-3) var(--space-7);
@@ -115,4 +130,49 @@
 
 @media (max-width: 720px) {
   .kpi-grid > .kpi-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ==========================================================================
+   Phone touch and text sizes (720px and below)
+   - Every tap target is at least 44px tall.
+   - Form fields use 16px so iOS does not zoom the page on focus.
+   - Grid and flex children may shrink, so long content stays in its own box.
+   ========================================================================== */
+@media (max-width: 720px) {
+  .btn,
+  .icon-btn,
+  .tab-btn,
+  .nav-item,
+  .breadcrumbs a,
+  .sidebar-brand a,
+  .text-primary-accent {
+    min-height: var(--touch-min);
+  }
+  .breadcrumbs a,
+  a.text-primary-accent,
+  .text-primary-accent:is(a) {
+    display: inline-flex;
+    align-items: center;
+  }
+  .btn-sm { min-height: var(--touch-min); padding-block: var(--space-2); }
+  .icon-btn { min-width: var(--touch-min); }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  .form-control,
+  .form-select,
+  .form-textarea {
+    font-size: 16px;
+  }
+  .form-check {
+    min-height: var(--touch-min);
+    align-items: center;
+  }
+
+  .grid-2 > *, .grid-3 > *, .grid-4 > *, .grid-12 > *,
+  .kpi-grid > *, .quick-actions > *, .card-grid > * {
+    min-width: 0;
+  }
+  .table-wrap { max-width: 100%; }
 }
